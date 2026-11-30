@@ -1,0 +1,278 @@
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 Module08/applied-labs/r04-t046/example.py --worked
+exit_code=0
+stdout:
+{
+  "status": "ok",
+  "read_only": true,
+  "install_attempted": false,
+  "network_contacted": false,
+  "executables": [
+    {
+      "name": "foundry",
+      "found": true,
+      "location": "/mock/bin/foundry"
+    },
+    {
+      "name": "python",
+      "found": true,
+      "location": "/mock/bin/python3"
+    }
+  ],
+  "config_fields": [
+    {
+      "name": "MODEL",
+      "present": true,
+      "sensitive": false,
+      "value": "phi-4-mini"
+    },
+    {
+      "name": "BASE_URL",
+      "present": true,
+      "sensitive": false,
+      "value": "http://localhost:8000"
+    },
+    {
+      "name": "API_KEY",
+      "present": true,
+      "sensitive": true,
+      "value": "<REDACTED>"
+    }
+  ],
+  "missing_executables": [],
+  "missing_config_fields": [],
+  "failures": []
+}
+stderr:
+
+------------------------------------------------------------
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 Module08/applied-labs/r04-t046/example.py --fixture /var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpk_pk_l5v/missing_exe.json
+exit_code=2
+stdout:
+{
+  "status": "failed",
+  "read_only": true,
+  "install_attempted": false,
+  "network_contacted": false,
+  "executables": [
+    {
+      "name": "foundry",
+      "found": false,
+      "location": null
+    },
+    {
+      "name": "python",
+      "found": true,
+      "location": "/mock/bin/python3"
+    }
+  ],
+  "config_fields": [
+    {
+      "name": "MODEL",
+      "present": true,
+      "sensitive": false,
+      "value": "phi-4-mini"
+    },
+    {
+      "name": "BASE_URL",
+      "present": true,
+      "sensitive": false,
+      "value": "http://localhost:8000"
+    },
+    {
+      "name": "API_KEY",
+      "present": true,
+      "sensitive": true,
+      "value": "<REDACTED>"
+    }
+  ],
+  "missing_executables": [
+    "foundry"
+  ],
+  "missing_config_fields": [],
+  "failures": [
+    {
+      "category": "missing_executable",
+      "code": "MISSING_EXECUTABLE",
+      "target": "foundry",
+      "message": "Required executable 'foundry' was not found on the configured search path.",
+      "action": "Install 'foundry' or verify its directory is on PATH (read-only check; no installer was executed)."
+    }
+  ]
+}
+stderr:
+
+------------------------------------------------------------
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 Module08/applied-labs/r04-t046/example.py --fixture /var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpk_pk_l5v/missing_cfg.json
+exit_code=2
+stdout:
+{
+  "status": "failed",
+  "read_only": true,
+  "install_attempted": false,
+  "network_contacted": false,
+  "executables": [
+    {
+      "name": "foundry",
+      "found": true,
+      "location": "/mock/bin/foundry"
+    },
+    {
+      "name": "python",
+      "found": true,
+      "location": "/mock/bin/python3"
+    }
+  ],
+  "config_fields": [
+    {
+      "name": "MODEL",
+      "present": true,
+      "sensitive": false,
+      "value": "phi-4-mini"
+    },
+    {
+      "name": "BASE_URL",
+      "present": false,
+      "sensitive": false,
+      "value": null
+    },
+    {
+      "name": "API_KEY",
+      "present": true,
+      "sensitive": true,
+      "value": "<REDACTED>"
+    }
+  ],
+  "missing_executables": [],
+  "missing_config_fields": [
+    "BASE_URL"
+  ],
+  "failures": [
+    {
+      "category": "missing_config_field",
+      "code": "MISSING_CONFIG_FIELD",
+      "target": "BASE_URL",
+      "message": "Required configuration field 'BASE_URL' is missing from config.",
+      "action": "Set a non-empty 'BASE_URL' value in local configuration before launching Foundry Local samples."
+    }
+  ]
+}
+stderr:
+
+------------------------------------------------------------
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 Module08/applied-labs/r04-t046/example.py --fixture /var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpk_pk_l5v/both_missing.json
+exit_code=2
+stdout:
+{
+  "status": "failed",
+  "read_only": true,
+  "install_attempted": false,
+  "network_contacted": false,
+  "executables": [
+    {
+      "name": "foundry",
+      "found": false,
+      "location": null
+    },
+    {
+      "name": "python",
+      "found": true,
+      "location": "/mock/bin/python3"
+    }
+  ],
+  "config_fields": [
+    {
+      "name": "MODEL",
+      "present": true,
+      "sensitive": false,
+      "value": "phi-4-mini"
+    },
+    {
+      "name": "BASE_URL",
+      "present": false,
+      "sensitive": false,
+      "value": null
+    },
+    {
+      "name": "AZURE_OPENAI_API_KEY",
+      "present": true,
+      "sensitive": true,
+      "value": "<REDACTED>"
+    }
+  ],
+  "missing_executables": [
+    "foundry"
+  ],
+  "missing_config_fields": [
+    "BASE_URL"
+  ],
+  "failures": [
+    {
+      "category": "missing_executable",
+      "code": "MISSING_EXECUTABLE",
+      "target": "foundry",
+      "message": "Required executable 'foundry' was not found on the configured search path.",
+      "action": "Install 'foundry' or verify its directory is on PATH (read-only check; no installer was executed)."
+    },
+    {
+      "category": "missing_config_field",
+      "code": "MISSING_CONFIG_FIELD",
+      "target": "BASE_URL",
+      "message": "Required configuration field 'BASE_URL' is missing from config.",
+      "action": "Set a non-empty 'BASE_URL' value in local configuration before launching Foundry Local samples."
+    }
+  ]
+}
+stderr:
+
+------------------------------------------------------------
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 Module08/applied-labs/r04-t046/example.py --fixture /var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpk_pk_l5v/boundary_blank.json
+exit_code=2
+stdout:
+{
+  "status": "failed",
+  "read_only": true,
+  "install_attempted": false,
+  "network_contacted": false,
+  "executables": [
+    {
+      "name": "foundry",
+      "found": true,
+      "location": "/mock/bin/foundry"
+    }
+  ],
+  "config_fields": [
+    {
+      "name": "MODEL",
+      "present": false,
+      "sensitive": false,
+      "value": null
+    }
+  ],
+  "missing_executables": [],
+  "missing_config_fields": [
+    "MODEL"
+  ],
+  "failures": [
+    {
+      "category": "missing_config_field",
+      "code": "MISSING_CONFIG_FIELD",
+      "target": "MODEL",
+      "message": "Required configuration field 'MODEL' is blank or unset.",
+      "action": "Set a non-empty 'MODEL' value in local configuration before launching Foundry Local samples."
+    }
+  ]
+}
+stderr:
+
+------------------------------------------------------------
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 Module08/applied-labs/r04-t046/example.py --fixture /var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpk_pk_l5v/invalid.json
+exit_code=1
+stdout:
+
+stderr:
+{
+  "status": "error",
+  "error_code": "INVALID_FIXTURE",
+  "message": "required_executables must be a list of non-empty strings."
+}
+------------------------------------------------------------

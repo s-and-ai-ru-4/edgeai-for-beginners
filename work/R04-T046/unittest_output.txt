@@ -1,0 +1,10 @@
+test_boundary_blank_config_value_and_temp_search_path (test_example.FoundryPreflightTests.test_boundary_blank_config_value_and_temp_search_path) ... ok
+test_invalid_fixture_returns_nonzero_exit (test_example.FoundryPreflightTests.test_invalid_fixture_returns_nonzero_exit) ... ok
+test_missing_executable_and_absent_config_produce_separate_actionable_failures (test_example.FoundryPreflightTests.test_missing_executable_and_absent_config_produce_separate_actionable_failures) ... ok
+test_published_worked_example_regression (test_example.FoundryPreflightTests.test_published_worked_example_regression) ... ok
+test_secret_never_printed_even_when_other_checks_fail_in_cli (test_example.FoundryPreflightTests.test_secret_never_printed_even_when_other_checks_fail_in_cli) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.090s
+
+OK

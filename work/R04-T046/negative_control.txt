@@ -1,0 +1,54 @@
+Negative control mutation: disabled secret redaction in `_format_config_value`.
+Exit code: 1
+
+
+test_boundary_blank_config_value_and_temp_search_path (test_example.FoundryPreflightTests.test_boundary_blank_config_value_and_temp_search_path) ... FAIL
+test_invalid_fixture_returns_nonzero_exit (test_example.FoundryPreflightTests.test_invalid_fixture_returns_nonzero_exit) ... ok
+test_missing_executable_and_absent_config_produce_separate_actionable_failures (test_example.FoundryPreflightTests.test_missing_executable_and_absent_config_produce_separate_actionable_failures) ... FAIL
+test_published_worked_example_regression (test_example.FoundryPreflightTests.test_published_worked_example_regression) ... FAIL
+test_secret_never_printed_even_when_other_checks_fail_in_cli (test_example.FoundryPreflightTests.test_secret_never_printed_even_when_other_checks_fail_in_cli) ... FAIL
+
+======================================================================
+FAIL: test_boundary_blank_config_value_and_temp_search_path (test_example.FoundryPreflightTests.test_boundary_blank_config_value_and_temp_search_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpk_pk_l5v/neg_lab/test_example.py", line 155, in test_boundary_blank_config_value_and_temp_search_path
+    self.assertEqual(json.loads(json.dumps(report))["config_fields"][1]["value"], REDACTED_VALUE)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'secret-val' != '<REDACTED>'
+- secret-val
++ <REDACTED>
+
+
+======================================================================
+FAIL: test_missing_executable_and_absent_config_produce_separate_actionable_failures (test_example.FoundryPreflightTests.test_missing_executable_and_absent_config_produce_separate_actionable_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpk_pk_l5v/neg_lab/test_example.py", line 103, in test_missing_executable_and_absent_config_produce_separate_actionable_failures
+    self.assertNotIn(secret_canary, serialized)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'super-secret-azure-key-7731' unexpectedly found in '{"status": "failed", "read_only": true, "install_attempted": false, "network_contacted": false, "executables": [{"name": "foundry", "found": false, "location": null}, {"name": "python", "found": true, "location": "/mock/bin/python3"}], "config_fields": [{"name": "MODEL", "present": true, "sensitive": false, "value": "phi-4-mini"}, {"name": "BASE_URL", "present": false, "sensitive": false, "value": null}, {"name": "AZURE_OPENAI_API_KEY", "present": true, "sensitive": true, "value": "super-secret-azure-key-7731"}], "missing_executables": ["foundry"], "missing_config_fields": ["BASE_URL"], "failures": [{"category": "missing_executable", "code": "MISSING_EXECUTABLE", "target": "foundry", "message": "Required executable \'foundry\' was not found on the configured search path.", "action": "Install \'foundry\' or verify its directory is on PATH (read-only check; no installer was executed)."}, {"category": "missing_config_field", "code": "MISSING_CONFIG_FIELD", "target": "BASE_URL", "message": "Required configuration field \'BASE_URL\' is missing from config.", "action": "Set a non-empty \'BASE_URL\' value in local configuration before launching Foundry Local samples."}]}'
+
+======================================================================
+FAIL: test_published_worked_example_regression (test_example.FoundryPreflightTests.test_published_worked_example_regression)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpk_pk_l5v/neg_lab/test_example.py", line 52, in test_published_worked_example_regression
+    self.assertEqual(proc_worked.stdout.strip(), published_output_text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '{\n [698 chars]e": "canary-secret-value-9482"\n    }\n  ],\n [76 chars]]\n}' != '{\n [698 chars]e": "<REDACTED>"\n    }\n  ],\n  "missing_exec[62 chars]]\n}'
+Diff is 902 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_secret_never_printed_even_when_other_checks_fail_in_cli (test_example.FoundryPreflightTests.test_secret_never_printed_even_when_other_checks_fail_in_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpk_pk_l5v/neg_lab/test_example.py", line 128, in test_secret_never_printed_even_when_other_checks_fail_in_cli
+    self.assertNotIn(secret_canary, proc.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'do-not-leak-token-5519' unexpectedly found in '{\n  "status": "failed",\n  "read_only": true,\n  "install_attempted": false,\n  "network_contacted": false,\n  "executables": [\n    {\n      "name": "foundry",\n      "found": false,\n      "location": null\n    }\n  ],\n  "config_fields": [\n    {\n      "name": "MODEL",\n      "present": false,\n      "sensitive": false,\n      "value": null\n    },\n    {\n      "name": "CUSTOM_AUTH_TOKEN",\n      "present": true,\n      "sensitive": true,\n      "value": "do-not-leak-token-5519"\n    }\n  ],\n  "missing_executables": [\n    "foundry"\n  ],\n  "missing_config_fields": [\n    "MODEL"\n  ],\n  "failures": [\n    {\n      "category": "missing_executable",\n      "code": "MISSING_EXECUTABLE",\n      "target": "foundry",\n      "message": "Required executable \'foundry\' was not found on the configured search path.",\n      "action": "Install \'foundry\' or verify its directory is on PATH (read-only check; no installer was executed)."\n    },\n    {\n      "category": "missing_config_field",\n      "code": "MISSING_CONFIG_FIELD",\n      "target": "MODEL",\n      "message": "Required configuration field \'MODEL\' is missing from config.",\n      "action": "Set a non-empty \'MODEL\' value in local configuration before launching Foundry Local samples."\n    }\n  ]\n}\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.066s
+
+FAILED (failures=4)
