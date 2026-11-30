@@ -1,0 +1,4 @@
+Python executable: /Library/Developer/CommandLineTools/usr/bin/python3
+Python version: 3.9.6
+Platform: macOS-27.2.1-arm64-arm-64bit
+git version 2.54.0 (Apple Git-157)

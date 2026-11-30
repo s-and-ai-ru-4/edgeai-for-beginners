@@ -1,0 +1,5 @@
+{
+  "format": "GGUF",
+  "model_path": "tiny-model.gguf",
+  "max_context": 2048
+}

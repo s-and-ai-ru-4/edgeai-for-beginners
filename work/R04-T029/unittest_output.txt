@@ -1,0 +1,7 @@
+$ python3 -m unittest discover -s Module04/applied-labs/r04-t029 -p "test_*.py"
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.043s
+
+OK
+exit_code=0

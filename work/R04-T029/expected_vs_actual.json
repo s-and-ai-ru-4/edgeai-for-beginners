@@ -1,0 +1,81 @@
+{
+  "metric": "manifest validation decision; no model inference measured",
+  "fresh_process_cases": [
+    {
+      "name": "normal",
+      "expected": {
+        "exit_code": 0,
+        "status": "accepted",
+        "requested_context": 1024
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "{\n  \"mode\": \"mock validation; no llama.cpp process or model inference\",\n  \"status\": \"accepted\",\n  \"format\": \"GGUF\",\n  \"model_file\": \"tiny-model.gguf\",\n  \"requested_context\": 1024,\n  \"max_context\": 2048\n}\n",
+        "stderr": "",
+        "parsed_output": {
+          "mode": "mock validation; no llama.cpp process or model inference",
+          "status": "accepted",
+          "format": "GGUF",
+          "model_file": "tiny-model.gguf",
+          "requested_context": 1024,
+          "max_context": 2048
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "boundary",
+      "expected": {
+        "exit_code": 0,
+        "status": "accepted",
+        "requested_context": 2048
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "{\n  \"mode\": \"mock validation; no llama.cpp process or model inference\",\n  \"status\": \"accepted\",\n  \"format\": \"GGUF\",\n  \"model_file\": \"tiny-model.gguf\",\n  \"requested_context\": 2048,\n  \"max_context\": 2048\n}\n",
+        "stderr": "",
+        "parsed_output": {
+          "mode": "mock validation; no llama.cpp process or model inference",
+          "status": "accepted",
+          "format": "GGUF",
+          "model_file": "tiny-model.gguf",
+          "requested_context": 2048,
+          "max_context": 2048
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "over_limit",
+      "expected": {
+        "exit_code": 2,
+        "stderr_contains": "requested context 4096 exceeds manifest max_context 2048",
+        "stdout_empty": true
+      },
+      "actual": {
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "usage: example.py [-h] [--manifest MANIFEST] [--context CONTEXT]\nexample.py: error: requested context 4096 exceeds manifest max_context 2048\n"
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_local_model",
+      "expected": {
+        "exit_code": 2,
+        "stderr_contains": "local model file does not exist",
+        "stdout_empty": true
+      },
+      "actual": {
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "usage: example.py [-h] [--manifest MANIFEST] [--context CONTEXT]\nexample.py: error: local model file does not exist: <repository-root>/Module04/applied-labs/r04-t029/fixtures/absent-model.gguf\n"
+      },
+      "passed": true
+    }
+  ],
+  "unittest": {
+    "test_count": 8,
+    "exit_code": 0
+  }
+}

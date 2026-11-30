@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "name": "normal",
+      "args": [
+        "--manifest",
+        "Module04/applied-labs/r04-t029/fixtures/manifest.json",
+        "--context",
+        "1024"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "status": "accepted",
+        "requested_context": 1024
+      }
+    },
+    {
+      "name": "boundary",
+      "args": [
+        "--manifest",
+        "Module04/applied-labs/r04-t029/fixtures/manifest.json",
+        "--context",
+        "2048"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "status": "accepted",
+        "requested_context": 2048
+      }
+    },
+    {
+      "name": "over_limit",
+      "args": [
+        "--manifest",
+        "Module04/applied-labs/r04-t029/fixtures/manifest.json",
+        "--context",
+        "4096"
+      ],
+      "expected": {
+        "exit_code": 2,
+        "stderr_contains": "requested context 4096 exceeds manifest max_context 2048",
+        "stdout_empty": true
+      }
+    },
+    {
+      "name": "missing_local_model",
+      "args": [
+        "--manifest",
+        "Module04/applied-labs/r04-t029/fixtures/missing-model-manifest.json",
+        "--context",
+        "1024"
+      ],
+      "expected": {
+        "exit_code": 2,
+        "stderr_contains": "local model file does not exist",
+        "stdout_empty": true
+      }
+    }
+  ]
+}
