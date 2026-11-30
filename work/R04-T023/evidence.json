@@ -1,0 +1,60 @@
+{
+  "task_id": "R04-T023",
+  "student": "Naitik Das (2601010445)",
+  "tool_versions": {
+    "python_version": "3.14.10 (v3.14.10:b703b2c5e70, Oct 25 2026, 14:17:53) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "python_implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "git_version": "git version 2.56.0"
+  },
+  "inputs": {
+    "ram_budget_gb": 6.0,
+    "requested_context_tokens": 1024,
+    "fixtures": [
+      {
+        "model_id": "fixture-a",
+        "display_name": "Fixture A (Teaching Mock)",
+        "min_ram_gb": 4.0,
+        "max_context_tokens": 2048
+      },
+      {
+        "model_id": "fixture-b",
+        "display_name": "Fixture B (Teaching Mock)",
+        "min_ram_gb": 8.0,
+        "max_context_tokens": 4096
+      }
+    ]
+  },
+  "expected": {
+    "eligible_ids": [
+      "fixture-a"
+    ],
+    "excluded_ids": [
+      "fixture-b"
+    ],
+    "fixture_b_failure_reason_contains": "RAM",
+    "consensus": true
+  },
+  "actual": {
+    "direct_eligible_ids": [
+      "fixture-a"
+    ],
+    "table_eligible_ids": [
+      "fixture-a"
+    ],
+    "direct_excluded_ids": [
+      "fixture-b"
+    ],
+    "table_excluded_ids": [
+      "fixture-b"
+    ],
+    "consensus": true,
+    "direct_excluded_details": {
+      "fixture-b": [
+        "RAM requirement (8.0 GB) exceeds budget (6.0 GB)"
+      ]
+    }
+  },
+  "test_suite_status": "ALL_TESTS_PASSED",
+  "unittest_output": "test_both_models_admitted_under_ample_budget (test_example.TestModelManifestSelection.test_both_models_admitted_under_ample_budget)\nScenario where both fixtures meet generous resource allowances. ... ok\ntest_boundary_exact_context_threshold (test_example.TestModelManifestSelection.test_boundary_exact_context_threshold)\nBoundary test: Requested context exactly equals Fixture A's capacity (2048 tokens). ... ok\ntest_boundary_exact_ram_threshold (test_example.TestModelManifestSelection.test_boundary_exact_ram_threshold)\nBoundary test: RAM budget exactly equals Fixture A's requirement (4.0 GB). ... ok\ntest_canonical_scenario_admits_only_fixture_a (test_example.TestModelManifestSelection.test_canonical_scenario_admits_only_fixture_a)\nContract requirement: ... ok\ntest_deliberate_faulty_selector_detection (test_example.TestModelManifestSelection.test_deliberate_faulty_selector_detection)\nVerification requirement: ... ok\ntest_multiple_failure_reasons (test_example.TestModelManifestSelection.test_multiple_failure_reasons)\nFailure scenario: Model failing both RAM budget and context requirement. ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+}
