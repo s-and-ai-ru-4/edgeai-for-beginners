@@ -1,0 +1,3 @@
+matching fixture: compatible=True
+changed architecture: compatible=False, mismatched_field='architecture'
+missing capability: compatible=False, mismatched_field='required_backends', missing_backends=['gpu']

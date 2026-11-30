@@ -1,0 +1,15 @@
+test_changed_architecture_fails_and_is_named (test_example.BoundaryScenarioTests) ... ok
+test_changed_operating_system_fails_and_is_named (test_example.BoundaryScenarioTests) ... ok
+test_all_backends_missing_are_reported_without_guessing (test_example.MissingCapabilityScenarioTests) ... ok
+test_one_missing_backend_is_reported_precisely (test_example.MissingCapabilityScenarioTests) ... ok
+test_os_mismatch_takes_priority_and_does_not_also_report_backends (test_example.MissingCapabilityScenarioTests) ... ok
+test_a_wrong_compatible_flag_would_fail (test_example.NormalScenarioTests)
+Demonstrates assertion sensitivity (not a real bug). ... ok
+test_extra_backends_beyond_what_is_required_do_not_matter (test_example.NormalScenarioTests) ... ok
+test_matching_fixture_is_compatible (test_example.NormalScenarioTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
+exit code: 0
