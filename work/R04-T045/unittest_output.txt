@@ -1,0 +1,12 @@
+test_before_after_equivalence_across_all_fixtures (test_example.CapabilityNegotiationTests.test_before_after_equivalence_across_all_fixtures) ... ok
+test_boundary_sets_and_invalid_capability_inputs (test_example.CapabilityNegotiationTests.test_boundary_sets_and_invalid_capability_inputs) ... ok
+test_canonical_intersection_and_tools_dispatch (test_example.CapabilityNegotiationTests.test_canonical_intersection_and_tools_dispatch) ... ok
+test_cli_fresh_process_normal_failure_and_equivalence (test_example.CapabilityNegotiationTests.test_cli_fresh_process_normal_failure_and_equivalence) ... ok
+test_equivalence_harness_detects_contract_mismatch (test_example.CapabilityNegotiationTests.test_equivalence_harness_detects_contract_mismatch) ... ok
+test_server_only_and_unlisted_capabilities_rejected_before_dispatch (test_example.CapabilityNegotiationTests.test_server_only_and_unlisted_capabilities_rejected_before_dispatch) ... ok
+test_unnegotiated_resources_rejected_before_dispatch (test_example.CapabilityNegotiationTests.test_unnegotiated_resources_rejected_before_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.094s
+
+OK

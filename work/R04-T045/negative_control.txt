@@ -1,0 +1,90 @@
+Negative control mutation: replaced `self._client_set & self._server_set` with `self._client_set | self._server_set` in temporary copy.
+Exit code: 1
+
+
+test_before_after_equivalence_across_all_fixtures (test_example.CapabilityNegotiationTests.test_before_after_equivalence_across_all_fixtures) ... FAIL
+test_boundary_sets_and_invalid_capability_inputs (test_example.CapabilityNegotiationTests.test_boundary_sets_and_invalid_capability_inputs) ... FAIL
+test_canonical_intersection_and_tools_dispatch (test_example.CapabilityNegotiationTests.test_canonical_intersection_and_tools_dispatch) ... ok
+test_cli_fresh_process_normal_failure_and_equivalence (test_example.CapabilityNegotiationTests.test_cli_fresh_process_normal_failure_and_equivalence) ... FAIL
+test_equivalence_harness_detects_contract_mismatch (test_example.CapabilityNegotiationTests.test_equivalence_harness_detects_contract_mismatch) ... ok
+test_server_only_and_unlisted_capabilities_rejected_before_dispatch (test_example.CapabilityNegotiationTests.test_server_only_and_unlisted_capabilities_rejected_before_dispatch) ... 
+  test_server_only_and_unlisted_capabilities_rejected_before_dispatch (test_example.CapabilityNegotiationTests.test_server_only_and_unlisted_capabilities_rejected_before_dispatch) (capability='prompts') ... FAIL
+test_server_only_and_unlisted_capabilities_rejected_before_dispatch (test_example.CapabilityNegotiationTests.test_server_only_and_unlisted_capabilities_rejected_before_dispatch) ... FAIL
+test_unnegotiated_resources_rejected_before_dispatch (test_example.CapabilityNegotiationTests.test_unnegotiated_resources_rejected_before_dispatch) ... FAIL
+
+======================================================================
+FAIL: test_before_after_equivalence_across_all_fixtures (test_example.CapabilityNegotiationTests.test_before_after_equivalence_across_all_fixtures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpf02u2gze/r04-t045/test_example.py", line 121, in test_before_after_equivalence_across_all_fixtures
+    self.assertTrue(report["all_equivalent"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_boundary_sets_and_invalid_capability_inputs (test_example.CapabilityNegotiationTests.test_boundary_sets_and_invalid_capability_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpf02u2gze/r04-t045/test_example.py", line 105, in test_boundary_sets_and_invalid_capability_inputs
+    self.assertEqual(disjoint["negotiated_capabilities"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['prompts', 'resources'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'prompts'
+
+- ['prompts', 'resources']
++ []
+
+======================================================================
+FAIL: test_cli_fresh_process_normal_failure_and_equivalence (test_example.CapabilityNegotiationTests.test_cli_fresh_process_normal_failure_and_equivalence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpf02u2gze/r04-t045/test_example.py", line 151, in test_cli_fresh_process_normal_failure_and_equivalence
+    self.assertEqual(normal.returncode, 0, msg=normal.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_server_only_and_unlisted_capabilities_rejected_before_dispatch (test_example.CapabilityNegotiationTests.test_server_only_and_unlisted_capabilities_rejected_before_dispatch) (capability='prompts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpf02u2gze/r04-t045/test_example.py", line 97, in test_server_only_and_unlisted_capabilities_rejected_before_dispatch
+    self.assertEqual(out["status"], "rejected")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ok' != 'rejected'
+- ok
++ rejected
+
+
+======================================================================
+FAIL: test_server_only_and_unlisted_capabilities_rejected_before_dispatch (test_example.CapabilityNegotiationTests.test_server_only_and_unlisted_capabilities_rejected_before_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpf02u2gze/r04-t045/test_example.py", line 101, in test_server_only_and_unlisted_capabilities_rejected_before_dispatch
+    self.assertEqual(calls, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: Lists differ: ['prompts'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'prompts'
+
+- ['prompts']
++ []
+
+======================================================================
+FAIL: test_unnegotiated_resources_rejected_before_dispatch (test_example.CapabilityNegotiationTests.test_unnegotiated_resources_rejected_before_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpf02u2gze/r04-t045/test_example.py", line 75, in test_unnegotiated_resources_rejected_before_dispatch
+    self.assertEqual(baseline, refactored)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'status': 'rejected', 'dispatched': False, 'requeste[290 chars]None} != {'status': 'ok', 'dispatched': True, 'requested_capab[237 chars]rue}}
+Diff is 661 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.024s
+
+FAILED (failures=6)

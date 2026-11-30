@@ -1,0 +1,586 @@
+{
+  "all_matched": true,
+  "results": [
+    {
+      "name": "normal_tools_call",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "match": true,
+      "actual_output": {
+        "equivalent": true,
+        "baseline": {
+          "status": "ok",
+          "dispatched": true,
+          "requested_capability": "tools",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [
+            "tools"
+          ],
+          "error_code": null,
+          "reason": null,
+          "result": {
+            "simulated": true,
+            "handled_capability": "tools",
+            "echo_payload": {
+              "name": "echo",
+              "text": "hello"
+            }
+          }
+        },
+        "refactored": {
+          "status": "ok",
+          "dispatched": true,
+          "requested_capability": "tools",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [
+            "tools"
+          ],
+          "error_code": null,
+          "reason": null,
+          "result": {
+            "simulated": true,
+            "handled_capability": "tools",
+            "echo_payload": {
+              "name": "echo",
+              "text": "hello"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "failure_unnegotiated_resources_call",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "equivalent": true,
+        "baseline": {
+          "status": "rejected",
+          "dispatched": false,
+          "requested_capability": "resources",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [
+            "tools"
+          ],
+          "error_code": "CAPABILITY_NOT_NEGOTIATED",
+          "reason": "Capability 'resources' was not negotiated (negotiated=['tools']).",
+          "result": null
+        },
+        "refactored": {
+          "status": "rejected",
+          "dispatched": false,
+          "requested_capability": "resources",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [
+            "tools"
+          ],
+          "error_code": "CAPABILITY_NOT_NEGOTIATED",
+          "reason": "Capability 'resources' was not negotiated (negotiated=['tools']).",
+          "result": null
+        }
+      }
+    },
+    {
+      "name": "failure_server_only_prompts_call",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "equivalent": true,
+        "baseline": {
+          "status": "rejected",
+          "dispatched": false,
+          "requested_capability": "prompts",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [
+            "tools"
+          ],
+          "error_code": "CAPABILITY_NOT_NEGOTIATED",
+          "reason": "Capability 'prompts' was not negotiated (negotiated=['tools']).",
+          "result": null
+        },
+        "refactored": {
+          "status": "rejected",
+          "dispatched": false,
+          "requested_capability": "prompts",
+          "client_capabilities": [
+            "resources",
+            "tools"
+          ],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [
+            "tools"
+          ],
+          "error_code": "CAPABILITY_NOT_NEGOTIATED",
+          "reason": "Capability 'prompts' was not negotiated (negotiated=['tools']).",
+          "result": null
+        }
+      }
+    },
+    {
+      "name": "boundary_disjoint_sets",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "equivalent": true,
+        "baseline": {
+          "status": "rejected",
+          "dispatched": false,
+          "requested_capability": "resources",
+          "client_capabilities": [
+            "resources"
+          ],
+          "server_capabilities": [
+            "prompts"
+          ],
+          "negotiated_capabilities": [],
+          "error_code": "CAPABILITY_NOT_NEGOTIATED",
+          "reason": "Capability 'resources' was not negotiated (negotiated=[]).",
+          "result": null
+        },
+        "refactored": {
+          "status": "rejected",
+          "dispatched": false,
+          "requested_capability": "resources",
+          "client_capabilities": [
+            "resources"
+          ],
+          "server_capabilities": [
+            "prompts"
+          ],
+          "negotiated_capabilities": [],
+          "error_code": "CAPABILITY_NOT_NEGOTIATED",
+          "reason": "Capability 'resources' was not negotiated (negotiated=[]).",
+          "result": null
+        }
+      }
+    },
+    {
+      "name": "boundary_empty_client_set",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "equivalent": true,
+        "baseline": {
+          "status": "rejected",
+          "dispatched": false,
+          "requested_capability": "tools",
+          "client_capabilities": [],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [],
+          "error_code": "CAPABILITY_NOT_NEGOTIATED",
+          "reason": "Capability 'tools' was not negotiated (negotiated=[]).",
+          "result": null
+        },
+        "refactored": {
+          "status": "rejected",
+          "dispatched": false,
+          "requested_capability": "tools",
+          "client_capabilities": [],
+          "server_capabilities": [
+            "prompts",
+            "tools"
+          ],
+          "negotiated_capabilities": [],
+          "error_code": "CAPABILITY_NOT_NEGOTIATED",
+          "reason": "Capability 'tools' was not negotiated (negotiated=[]).",
+          "result": null
+        }
+      }
+    },
+    {
+      "name": "boundary_invalid_empty_call",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "match": true,
+      "actual_output": {
+        "status": "error",
+        "error_code": "INVALID_INPUT",
+        "reason": "requested capability must be a non-empty string without leading/trailing whitespace: ''."
+      }
+    },
+    {
+      "name": "equivalence_suite",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "match": true,
+      "actual_output": {
+        "all_equivalent": true,
+        "scenario_count": 7,
+        "passed_count": 7,
+        "scenarios": [
+          {
+            "name": "normal_negotiated_tools",
+            "passed": true,
+            "outputs_match": true,
+            "side_effects_match": true,
+            "baseline_dispatch_count": 1,
+            "refactored_dispatch_count": 1,
+            "baseline_output": {
+              "status": "ok",
+              "dispatched": true,
+              "requested_capability": "tools",
+              "client_capabilities": [
+                "resources",
+                "tools"
+              ],
+              "server_capabilities": [
+                "prompts",
+                "tools"
+              ],
+              "negotiated_capabilities": [
+                "tools"
+              ],
+              "error_code": null,
+              "reason": null,
+              "result": {
+                "simulated": true,
+                "handled_capability": "tools",
+                "echo_payload": {
+                  "name": "search_docs",
+                  "query": "chainlit streaming"
+                }
+              }
+            },
+            "refactored_output": {
+              "status": "ok",
+              "dispatched": true,
+              "requested_capability": "tools",
+              "client_capabilities": [
+                "resources",
+                "tools"
+              ],
+              "server_capabilities": [
+                "prompts",
+                "tools"
+              ],
+              "negotiated_capabilities": [
+                "tools"
+              ],
+              "error_code": null,
+              "reason": null,
+              "result": {
+                "simulated": true,
+                "handled_capability": "tools",
+                "echo_payload": {
+                  "name": "search_docs",
+                  "query": "chainlit streaming"
+                }
+              }
+            }
+          },
+          {
+            "name": "rejected_client_only_resources",
+            "passed": true,
+            "outputs_match": true,
+            "side_effects_match": true,
+            "baseline_dispatch_count": 0,
+            "refactored_dispatch_count": 0,
+            "baseline_output": {
+              "status": "rejected",
+              "dispatched": false,
+              "requested_capability": "resources",
+              "client_capabilities": [
+                "resources",
+                "tools"
+              ],
+              "server_capabilities": [
+                "prompts",
+                "tools"
+              ],
+              "negotiated_capabilities": [
+                "tools"
+              ],
+              "error_code": "CAPABILITY_NOT_NEGOTIATED",
+              "reason": "Capability 'resources' was not negotiated (negotiated=['tools']).",
+              "result": null
+            },
+            "refactored_output": {
+              "status": "rejected",
+              "dispatched": false,
+              "requested_capability": "resources",
+              "client_capabilities": [
+                "resources",
+                "tools"
+              ],
+              "server_capabilities": [
+                "prompts",
+                "tools"
+              ],
+              "negotiated_capabilities": [
+                "tools"
+              ],
+              "error_code": "CAPABILITY_NOT_NEGOTIATED",
+              "reason": "Capability 'resources' was not negotiated (negotiated=['tools']).",
+              "result": null
+            }
+          },
+          {
+            "name": "rejected_server_only_prompts",
+            "passed": true,
+            "outputs_match": true,
+            "side_effects_match": true,
+            "baseline_dispatch_count": 0,
+            "refactored_dispatch_count": 0,
+            "baseline_output": {
+              "status": "rejected",
+              "dispatched": false,
+              "requested_capability": "prompts",
+              "client_capabilities": [
+                "resources",
+                "tools"
+              ],
+              "server_capabilities": [
+                "prompts",
+                "tools"
+              ],
+              "negotiated_capabilities": [
+                "tools"
+              ],
+              "error_code": "CAPABILITY_NOT_NEGOTIATED",
+              "reason": "Capability 'prompts' was not negotiated (negotiated=['tools']).",
+              "result": null
+            },
+            "refactored_output": {
+              "status": "rejected",
+              "dispatched": false,
+              "requested_capability": "prompts",
+              "client_capabilities": [
+                "resources",
+                "tools"
+              ],
+              "server_capabilities": [
+                "prompts",
+                "tools"
+              ],
+              "negotiated_capabilities": [
+                "tools"
+              ],
+              "error_code": "CAPABILITY_NOT_NEGOTIATED",
+              "reason": "Capability 'prompts' was not negotiated (negotiated=['tools']).",
+              "result": null
+            }
+          },
+          {
+            "name": "rejected_unlisted_sampling",
+            "passed": true,
+            "outputs_match": true,
+            "side_effects_match": true,
+            "baseline_dispatch_count": 0,
+            "refactored_dispatch_count": 0,
+            "baseline_output": {
+              "status": "rejected",
+              "dispatched": false,
+              "requested_capability": "sampling",
+              "client_capabilities": [
+                "resources",
+                "tools"
+              ],
+              "server_capabilities": [
+                "prompts",
+                "tools"
+              ],
+              "negotiated_capabilities": [
+                "tools"
+              ],
+              "error_code": "CAPABILITY_NOT_NEGOTIATED",
+              "reason": "Capability 'sampling' was not negotiated (negotiated=['tools']).",
+              "result": null
+            },
+            "refactored_output": {
+              "status": "rejected",
+              "dispatched": false,
+              "requested_capability": "sampling",
+              "client_capabilities": [
+                "resources",
+                "tools"
+              ],
+              "server_capabilities": [
+                "prompts",
+                "tools"
+              ],
+              "negotiated_capabilities": [
+                "tools"
+              ],
+              "error_code": "CAPABILITY_NOT_NEGOTIATED",
+              "reason": "Capability 'sampling' was not negotiated (negotiated=['tools']).",
+              "result": null
+            }
+          },
+          {
+            "name": "boundary_single_matching_set",
+            "passed": true,
+            "outputs_match": true,
+            "side_effects_match": true,
+            "baseline_dispatch_count": 1,
+            "refactored_dispatch_count": 1,
+            "baseline_output": {
+              "status": "ok",
+              "dispatched": true,
+              "requested_capability": "tools",
+              "client_capabilities": [
+                "tools"
+              ],
+              "server_capabilities": [
+                "tools"
+              ],
+              "negotiated_capabilities": [
+                "tools"
+              ],
+              "error_code": null,
+              "reason": null,
+              "result": {
+                "simulated": true,
+                "handled_capability": "tools",
+                "echo_payload": {
+                  "ping": true
+                }
+              }
+            },
+            "refactored_output": {
+              "status": "ok",
+              "dispatched": true,
+              "requested_capability": "tools",
+              "client_capabilities": [
+                "tools"
+              ],
+              "server_capabilities": [
+                "tools"
+              ],
+              "negotiated_capabilities": [
+                "tools"
+              ],
+              "error_code": null,
+              "reason": null,
+              "result": {
+                "simulated": true,
+                "handled_capability": "tools",
+                "echo_payload": {
+                  "ping": true
+                }
+              }
+            }
+          },
+          {
+            "name": "boundary_disjoint_sets",
+            "passed": true,
+            "outputs_match": true,
+            "side_effects_match": true,
+            "baseline_dispatch_count": 0,
+            "refactored_dispatch_count": 0,
+            "baseline_output": {
+              "status": "rejected",
+              "dispatched": false,
+              "requested_capability": "resources",
+              "client_capabilities": [
+                "resources"
+              ],
+              "server_capabilities": [
+                "prompts"
+              ],
+              "negotiated_capabilities": [],
+              "error_code": "CAPABILITY_NOT_NEGOTIATED",
+              "reason": "Capability 'resources' was not negotiated (negotiated=[]).",
+              "result": null
+            },
+            "refactored_output": {
+              "status": "rejected",
+              "dispatched": false,
+              "requested_capability": "resources",
+              "client_capabilities": [
+                "resources"
+              ],
+              "server_capabilities": [
+                "prompts"
+              ],
+              "negotiated_capabilities": [],
+              "error_code": "CAPABILITY_NOT_NEGOTIATED",
+              "reason": "Capability 'resources' was not negotiated (negotiated=[]).",
+              "result": null
+            }
+          },
+          {
+            "name": "boundary_empty_client_set",
+            "passed": true,
+            "outputs_match": true,
+            "side_effects_match": true,
+            "baseline_dispatch_count": 0,
+            "refactored_dispatch_count": 0,
+            "baseline_output": {
+              "status": "rejected",
+              "dispatched": false,
+              "requested_capability": "tools",
+              "client_capabilities": [],
+              "server_capabilities": [
+                "prompts",
+                "tools"
+              ],
+              "negotiated_capabilities": [],
+              "error_code": "CAPABILITY_NOT_NEGOTIATED",
+              "reason": "Capability 'tools' was not negotiated (negotiated=[]).",
+              "result": null
+            },
+            "refactored_output": {
+              "status": "rejected",
+              "dispatched": false,
+              "requested_capability": "tools",
+              "client_capabilities": [],
+              "server_capabilities": [
+                "prompts",
+                "tools"
+              ],
+              "negotiated_capabilities": [],
+              "error_code": "CAPABILITY_NOT_NEGOTIATED",
+              "reason": "Capability 'tools' was not negotiated (negotiated=[]).",
+              "result": null
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

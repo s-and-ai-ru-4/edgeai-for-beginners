@@ -1,0 +1,108 @@
+{
+  "scenarios": [
+    {
+      "name": "normal_tools_call",
+      "cmd": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "Module08/applied-labs/r04-t045/example.py",
+        "--call",
+        "tools"
+      ],
+      "expected_exit_code": 0,
+      "expected_status": "ok",
+      "expected_dispatched": true,
+      "expected_negotiated": [
+        "tools"
+      ]
+    },
+    {
+      "name": "failure_unnegotiated_resources_call",
+      "cmd": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "Module08/applied-labs/r04-t045/example.py",
+        "--call",
+        "resources"
+      ],
+      "expected_exit_code": 2,
+      "expected_status": "rejected",
+      "expected_dispatched": false,
+      "expected_negotiated": [
+        "tools"
+      ],
+      "expected_error_code": "CAPABILITY_NOT_NEGOTIATED"
+    },
+    {
+      "name": "failure_server_only_prompts_call",
+      "cmd": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "Module08/applied-labs/r04-t045/example.py",
+        "--call",
+        "prompts"
+      ],
+      "expected_exit_code": 2,
+      "expected_status": "rejected",
+      "expected_dispatched": false,
+      "expected_negotiated": [
+        "tools"
+      ],
+      "expected_error_code": "CAPABILITY_NOT_NEGOTIATED"
+    },
+    {
+      "name": "boundary_disjoint_sets",
+      "cmd": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "Module08/applied-labs/r04-t045/example.py",
+        "--client",
+        "resources",
+        "--server",
+        "prompts",
+        "--call",
+        "resources"
+      ],
+      "expected_exit_code": 2,
+      "expected_status": "rejected",
+      "expected_dispatched": false,
+      "expected_negotiated": [],
+      "expected_error_code": "CAPABILITY_NOT_NEGOTIATED"
+    },
+    {
+      "name": "boundary_empty_client_set",
+      "cmd": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "Module08/applied-labs/r04-t045/example.py",
+        "--client",
+        "",
+        "--server",
+        "tools,prompts",
+        "--call",
+        "tools"
+      ],
+      "expected_exit_code": 2,
+      "expected_status": "rejected",
+      "expected_dispatched": false,
+      "expected_negotiated": [],
+      "expected_error_code": "CAPABILITY_NOT_NEGOTIATED"
+    },
+    {
+      "name": "boundary_invalid_empty_call",
+      "cmd": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "Module08/applied-labs/r04-t045/example.py",
+        "--call",
+        ""
+      ],
+      "expected_exit_code": 1,
+      "expected_error_code": "INVALID_INPUT"
+    },
+    {
+      "name": "equivalence_suite",
+      "cmd": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "Module08/applied-labs/r04-t045/example.py",
+        "--verify-equivalence"
+      ],
+      "expected_exit_code": 0,
+      "expected_all_equivalent": true
+    }
+  ]
+}
