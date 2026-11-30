@@ -1,0 +1,61 @@
+{
+  "task_id": "R04-T025",
+  "student": "Naitik Das (2601010445)",
+  "tool_versions": {
+    "python_version": "3.14.10 (v3.14.10:b703b2c5e70, Oct 25 2026, 14:17:53) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "python_implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "git_version": "git version 2.56.0"
+  },
+  "inputs": {
+    "client_capabilities": [
+      "resources",
+      "tools"
+    ],
+    "server_capabilities": [
+      "prompts",
+      "tools"
+    ]
+  },
+  "expected": {
+    "negotiated": [
+      "tools"
+    ],
+    "resources_status": "REJECTED",
+    "resources_dispatched": false,
+    "tools_status": "DISPATCHED",
+    "tools_dispatched": true,
+    "adapter_calls_count": 1
+  },
+  "actual": {
+    "negotiated": [
+      "tools"
+    ],
+    "resources_status": "REJECTED",
+    "resources_dispatched": false,
+    "tools_status": "DISPATCHED",
+    "tools_dispatched": true,
+    "adapter_calls_count": 1,
+    "adapter_dispatched_calls": [
+      {
+        "call_id": 1,
+        "capability": "tools",
+        "payload": {
+          "tool_name": "calculator",
+          "args": [
+            2,
+            2
+          ]
+        }
+      }
+    ]
+  },
+  "test_suite_status": "ALL_TESTS_PASSED",
+  "mock_limitations": [
+    "Network transport dynamics (zero latency, no socket timeouts or dropped packets)",
+    "Authentication & authorization (no token validation, RBAC, or expired credential checks)",
+    "Dynamic capability mutation (server capabilities are static fixtures)",
+    "Actual LLM generation (no GPU compute, KV-cache allocation, or token streaming)"
+  ],
+  "unittest_output": "test_adapter_implements_protocol_interface (test_example.TestOfflineServiceAdapterNegotiation.test_adapter_implements_protocol_interface)\nFocus requirement: ... ok\ntest_boundary_empty_and_disjoint_capabilities (test_example.TestOfflineServiceAdapterNegotiation.test_boundary_empty_and_disjoint_capabilities)\nBoundary test: Empty or disjoint capability negotiation. ... ok\ntest_boundary_full_shared_capabilities (test_example.TestOfflineServiceAdapterNegotiation.test_boundary_full_shared_capabilities)\nBoundary test: When client and server fully share capabilities. ... ok\ntest_canonical_negotiation_and_pre_dispatch_rejection (test_example.TestOfflineServiceAdapterNegotiation.test_canonical_negotiation_and_pre_dispatch_rejection)\nContract requirement: ... ok\ntest_deliberate_faulty_client_leaks_to_adapter (test_example.TestOfflineServiceAdapterNegotiation.test_deliberate_faulty_client_leaks_to_adapter)\nVerification requirement: ... ok\ntest_mock_limitations_explicitly_identified (test_example.TestOfflineServiceAdapterNegotiation.test_mock_limitations_explicitly_identified)\nFocus requirement: ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+}
