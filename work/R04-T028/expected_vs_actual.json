@@ -1,0 +1,86 @@
+{
+  "normal": {
+    "expected": {
+      "total_parameters": 120,
+      "trainable_parameters": 20,
+      "frozen_parameters": 100,
+      "unmatched_freeze_prefixes": []
+    },
+    "actual": {
+      "total_parameters": 120,
+      "trainable_parameters": 20,
+      "frozen_parameters": 100,
+      "unmatched_freeze_prefixes": []
+    },
+    "assertions_passed": true
+  },
+  "boundary": {
+    "expected": {
+      "total_parameters": 120,
+      "trainable_parameters": 20,
+      "matched_freeze_prefixes": ["encoder.weight"]
+    },
+    "actual": {
+      "total_parameters": 120,
+      "trainable_parameters": 20,
+      "matched_freeze_prefixes": ["encoder.weight"]
+    },
+    "assertions_passed": true
+  },
+  "unmatched_prefix": {
+    "expected": {
+      "unmatched_freeze_prefixes": ["decoder."]
+    },
+    "actual": {
+      "unmatched_freeze_prefixes": ["decoder."]
+    },
+    "assertions_passed": true
+  },
+  "failure": {
+    "expected": {
+      "exit_code": "nonzero",
+      "message": "manifest entry 1 is missing required field 'numel'"
+    },
+    "actual": {
+      "exit_code": 2,
+      "message": "example.py: error: manifest entry 1 is missing required field 'numel'"
+    },
+    "assertions_passed": true
+  },
+  "recovery": {
+    "expected": {
+      "exit_code": 0,
+      "total_parameters": 120,
+      "trainable_parameters": 20
+    },
+    "actual": {
+      "exit_code": 0,
+      "total_parameters": 120,
+      "trainable_parameters": 20
+    },
+    "assertions_passed": true
+  },
+  "unit_tests": {
+    "expected": {
+      "test_count": "nonzero",
+      "exit_code": 0
+    },
+    "actual": {
+      "test_count": 7,
+      "exit_code": 0,
+      "summary": "Ran 7 tests"
+    },
+    "assertions_passed": true
+  },
+  "negative_control": {
+    "expected": {
+      "exit_code": "nonzero",
+      "error": "Parameter totals or prefix reports are inconsistent"
+    },
+    "actual": {
+      "exit_code": 1,
+      "error": "Parameter totals or prefix reports are inconsistent"
+    },
+    "assertions_passed": true
+  }
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/dakshdts/Documents/Learning/edgeai-for-beginners/Module05/applied-labs/r04-t028/example.py", line 129, in assert_result_consistent
+    raise AssertionError("Parameter totals or prefix reports are inconsistent")
+AssertionError: Parameter totals or prefix reports are inconsistent

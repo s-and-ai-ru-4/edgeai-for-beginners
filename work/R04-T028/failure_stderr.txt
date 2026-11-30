@@ -1,0 +1,3 @@
+usage: example.py [-h] [--manifest-json MANIFEST_JSON]
+                  [--freeze-prefix FREEZE_PREFIXES]
+example.py: error: manifest entry 1 is missing required field 'numel'

@@ -1,0 +1,41 @@
+{
+  "normal": {
+    "command": "python3 Module05/applied-labs/r04-t028/example.py",
+    "manifest": [
+      {"name": "encoder.weight", "numel": 100},
+      {"name": "head.weight", "numel": 20}
+    ],
+    "freeze_prefixes": ["encoder."]
+  },
+  "boundary": {
+    "command": "python3 Module05/applied-labs/r04-t028/example.py --freeze-prefix encoder.weight",
+    "manifest": [
+      {"name": "encoder.weight", "numel": 100},
+      {"name": "head.weight", "numel": 20}
+    ],
+    "freeze_prefixes": ["encoder.weight"]
+  },
+  "unmatched_prefix": {
+    "command": "python3 Module05/applied-labs/r04-t028/example.py --freeze-prefix encoder. --freeze-prefix decoder.",
+    "freeze_prefixes": ["encoder.", "decoder."]
+  },
+  "failure": {
+    "command": "python3 Module05/applied-labs/r04-t028/example.py --manifest-json '[{\"name\":\"encoder.weight\"}]' --freeze-prefix encoder.",
+    "manifest": [{"name": "encoder.weight"}],
+    "expected_error": "manifest entry 1 is missing required field 'numel'"
+  },
+  "recovery": {
+    "command": "python3 Module05/applied-labs/r04-t028/example.py --manifest-json '[{\"name\":\"encoder.weight\",\"numel\":100},{\"name\":\"head.weight\",\"numel\":20}]' --freeze-prefix encoder.",
+    "manifest": [
+      {"name": "encoder.weight", "numel": 100},
+      {"name": "head.weight", "numel": 20}
+    ],
+    "freeze_prefixes": ["encoder."]
+  },
+  "negative_control": {
+    "action": "Set trainable_parameters to 120 in a valid result and call assert_result_consistent."
+  },
+  "unit_tests": {
+    "command": "python3 -m unittest discover -s Module05/applied-labs/r04-t028 -p \"test_*.py\""
+  }
+}

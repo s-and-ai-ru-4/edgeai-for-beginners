@@ -1,0 +1,25 @@
+{
+  "mode": "local manifest simulation; no model loaded or trained",
+  "parameters": [
+    {
+      "name": "encoder.weight",
+      "numel": 100,
+      "trainable": false
+    },
+    {
+      "name": "head.weight",
+      "numel": 20,
+      "trainable": true
+    }
+  ],
+  "total_parameters": 120,
+  "trainable_parameters": 20,
+  "frozen_parameters": 100,
+  "freeze_prefixes": [
+    "encoder."
+  ],
+  "matched_freeze_prefixes": [
+    "encoder."
+  ],
+  "unmatched_freeze_prefixes": []
+}
