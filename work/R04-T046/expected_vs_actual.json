@@ -1,0 +1,283 @@
+{
+  "all_matched": true,
+  "results": [
+    {
+      "name": "normal_worked_complete",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "match": true,
+      "actual_output": {
+        "status": "ok",
+        "read_only": true,
+        "install_attempted": false,
+        "network_contacted": false,
+        "executables": [
+          {
+            "name": "foundry",
+            "found": true,
+            "location": "/mock/bin/foundry"
+          },
+          {
+            "name": "python",
+            "found": true,
+            "location": "/mock/bin/python3"
+          }
+        ],
+        "config_fields": [
+          {
+            "name": "MODEL",
+            "present": true,
+            "sensitive": false,
+            "value": "phi-4-mini"
+          },
+          {
+            "name": "BASE_URL",
+            "present": true,
+            "sensitive": false,
+            "value": "http://localhost:8000"
+          },
+          {
+            "name": "API_KEY",
+            "present": true,
+            "sensitive": true,
+            "value": "<REDACTED>"
+          }
+        ],
+        "missing_executables": [],
+        "missing_config_fields": [],
+        "failures": []
+      }
+    },
+    {
+      "name": "failure_missing_executable",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "status": "failed",
+        "read_only": true,
+        "install_attempted": false,
+        "network_contacted": false,
+        "executables": [
+          {
+            "name": "foundry",
+            "found": false,
+            "location": null
+          },
+          {
+            "name": "python",
+            "found": true,
+            "location": "/mock/bin/python3"
+          }
+        ],
+        "config_fields": [
+          {
+            "name": "MODEL",
+            "present": true,
+            "sensitive": false,
+            "value": "phi-4-mini"
+          },
+          {
+            "name": "BASE_URL",
+            "present": true,
+            "sensitive": false,
+            "value": "http://localhost:8000"
+          },
+          {
+            "name": "API_KEY",
+            "present": true,
+            "sensitive": true,
+            "value": "<REDACTED>"
+          }
+        ],
+        "missing_executables": [
+          "foundry"
+        ],
+        "missing_config_fields": [],
+        "failures": [
+          {
+            "category": "missing_executable",
+            "code": "MISSING_EXECUTABLE",
+            "target": "foundry",
+            "message": "Required executable 'foundry' was not found on the configured search path.",
+            "action": "Install 'foundry' or verify its directory is on PATH (read-only check; no installer was executed)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "failure_missing_config",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "status": "failed",
+        "read_only": true,
+        "install_attempted": false,
+        "network_contacted": false,
+        "executables": [
+          {
+            "name": "foundry",
+            "found": true,
+            "location": "/mock/bin/foundry"
+          },
+          {
+            "name": "python",
+            "found": true,
+            "location": "/mock/bin/python3"
+          }
+        ],
+        "config_fields": [
+          {
+            "name": "MODEL",
+            "present": true,
+            "sensitive": false,
+            "value": "phi-4-mini"
+          },
+          {
+            "name": "BASE_URL",
+            "present": false,
+            "sensitive": false,
+            "value": null
+          },
+          {
+            "name": "API_KEY",
+            "present": true,
+            "sensitive": true,
+            "value": "<REDACTED>"
+          }
+        ],
+        "missing_executables": [],
+        "missing_config_fields": [
+          "BASE_URL"
+        ],
+        "failures": [
+          {
+            "category": "missing_config_field",
+            "code": "MISSING_CONFIG_FIELD",
+            "target": "BASE_URL",
+            "message": "Required configuration field 'BASE_URL' is missing from config.",
+            "action": "Set a non-empty 'BASE_URL' value in local configuration before launching Foundry Local samples."
+          }
+        ]
+      }
+    },
+    {
+      "name": "failure_both_missing_with_secret_redaction",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "status": "failed",
+        "read_only": true,
+        "install_attempted": false,
+        "network_contacted": false,
+        "executables": [
+          {
+            "name": "foundry",
+            "found": false,
+            "location": null
+          },
+          {
+            "name": "python",
+            "found": true,
+            "location": "/mock/bin/python3"
+          }
+        ],
+        "config_fields": [
+          {
+            "name": "MODEL",
+            "present": true,
+            "sensitive": false,
+            "value": "phi-4-mini"
+          },
+          {
+            "name": "BASE_URL",
+            "present": false,
+            "sensitive": false,
+            "value": null
+          },
+          {
+            "name": "AZURE_OPENAI_API_KEY",
+            "present": true,
+            "sensitive": true,
+            "value": "<REDACTED>"
+          }
+        ],
+        "missing_executables": [
+          "foundry"
+        ],
+        "missing_config_fields": [
+          "BASE_URL"
+        ],
+        "failures": [
+          {
+            "category": "missing_executable",
+            "code": "MISSING_EXECUTABLE",
+            "target": "foundry",
+            "message": "Required executable 'foundry' was not found on the configured search path.",
+            "action": "Install 'foundry' or verify its directory is on PATH (read-only check; no installer was executed)."
+          },
+          {
+            "category": "missing_config_field",
+            "code": "MISSING_CONFIG_FIELD",
+            "target": "BASE_URL",
+            "message": "Required configuration field 'BASE_URL' is missing from config.",
+            "action": "Set a non-empty 'BASE_URL' value in local configuration before launching Foundry Local samples."
+          }
+        ]
+      }
+    },
+    {
+      "name": "boundary_blank_config_field",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "status": "failed",
+        "read_only": true,
+        "install_attempted": false,
+        "network_contacted": false,
+        "executables": [
+          {
+            "name": "foundry",
+            "found": true,
+            "location": "/mock/bin/foundry"
+          }
+        ],
+        "config_fields": [
+          {
+            "name": "MODEL",
+            "present": false,
+            "sensitive": false,
+            "value": null
+          }
+        ],
+        "missing_executables": [],
+        "missing_config_fields": [
+          "MODEL"
+        ],
+        "failures": [
+          {
+            "category": "missing_config_field",
+            "code": "MISSING_CONFIG_FIELD",
+            "target": "MODEL",
+            "message": "Required configuration field 'MODEL' is blank or unset.",
+            "action": "Set a non-empty 'MODEL' value in local configuration before launching Foundry Local samples."
+          }
+        ]
+      }
+    },
+    {
+      "name": "failure_invalid_fixture_schema",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "match": true,
+      "actual_output": {
+        "status": "error",
+        "error_code": "INVALID_FIXTURE",
+        "message": "required_executables must be a list of non-empty strings."
+      }
+    }
+  ]
+}

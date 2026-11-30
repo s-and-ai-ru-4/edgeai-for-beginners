@@ -1,0 +1,85 @@
+{
+  "worked_normal": "default WORKED_FIXTURE via --worked",
+  "missing_executable": {
+    "required_executables": [
+      "foundry",
+      "python"
+    ],
+    "available_executables": {
+      "python": "/mock/bin/python3"
+    },
+    "required_config_fields": [
+      "MODEL",
+      "BASE_URL",
+      "API_KEY"
+    ],
+    "secret_fields": [
+      "API_KEY"
+    ],
+    "config": {
+      "MODEL": "phi-4-mini",
+      "BASE_URL": "http://localhost:8000",
+      "API_KEY": "canary-secret-111"
+    }
+  },
+  "missing_config": {
+    "required_executables": [
+      "foundry",
+      "python"
+    ],
+    "available_executables": {
+      "foundry": "/mock/bin/foundry",
+      "python": "/mock/bin/python3"
+    },
+    "required_config_fields": [
+      "MODEL",
+      "BASE_URL",
+      "API_KEY"
+    ],
+    "secret_fields": [
+      "API_KEY"
+    ],
+    "config": {
+      "MODEL": "phi-4-mini",
+      "API_KEY": "canary-secret-222"
+    }
+  },
+  "both_missing": {
+    "required_executables": [
+      "foundry",
+      "python"
+    ],
+    "available_executables": {
+      "python": "/mock/bin/python3"
+    },
+    "required_config_fields": [
+      "MODEL",
+      "BASE_URL",
+      "AZURE_OPENAI_API_KEY"
+    ],
+    "secret_fields": [
+      "AZURE_OPENAI_API_KEY"
+    ],
+    "config": {
+      "MODEL": "phi-4-mini",
+      "AZURE_OPENAI_API_KEY": "canary-secret-333"
+    }
+  },
+  "boundary_blank_config": {
+    "required_executables": [
+      "foundry"
+    ],
+    "available_executables": {
+      "foundry": "/mock/bin/foundry"
+    },
+    "required_config_fields": [
+      "MODEL"
+    ],
+    "config": {
+      "MODEL": "   "
+    }
+  },
+  "invalid_fixture": {
+    "required_executables": "bad"
+  }
+}
