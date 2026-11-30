@@ -1,0 +1,40 @@
+Negative control mutation: silently guessed missing `backend` as `'mlx'` instead of reporting it.
+Exit code: 1
+
+
+test_boundary_min_os_version_and_below_min (test_example.AppleMLXPlatformCheckTests.test_boundary_min_os_version_and_below_min) ... ok
+test_changed_architecture_fails_with_mismatched_field (test_example.AppleMLXPlatformCheckTests.test_changed_architecture_fails_with_mismatched_field) ... ok
+test_cli_fresh_process_pass_fail_and_sequence (test_example.AppleMLXPlatformCheckTests.test_cli_fresh_process_pass_fail_and_sequence) ... ok
+test_documented_failure_then_recovery_sequence (test_example.AppleMLXPlatformCheckTests.test_documented_failure_then_recovery_sequence) ... FAIL
+test_matching_fixture_passes_independently_of_host_hardware (test_example.AppleMLXPlatformCheckTests.test_matching_fixture_passes_independently_of_host_hardware) ... ok
+test_missing_capability_reported_rather_than_guessed (test_example.AppleMLXPlatformCheckTests.test_missing_capability_reported_rather_than_guessed) ... FAIL
+test_requirements_read_directly_from_lesson_markdown (test_example.AppleMLXPlatformCheckTests.test_requirements_read_directly_from_lesson_markdown) ... ok
+
+======================================================================
+FAIL: test_documented_failure_then_recovery_sequence (test_example.AppleMLXPlatformCheckTests.test_documented_failure_then_recovery_sequence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpzl8zk_k_/neg_lab/test_example.py", line 118, in test_documented_failure_then_recovery_sequence
+    self.assertEqual(report["steps"][0]["status"], "fail")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pass' != 'fail'
+- pass
++ fail
+
+
+======================================================================
+FAIL: test_missing_capability_reported_rather_than_guessed (test_example.AppleMLXPlatformCheckTests.test_missing_capability_reported_rather_than_guessed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpzl8zk_k_/neg_lab/test_example.py", line 93, in test_missing_capability_reported_rather_than_guessed
+    self.assertEqual(result["status"], "fail")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pass' != 'fail'
+- pass
++ fail
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.046s
+
+FAILED (failures=2)

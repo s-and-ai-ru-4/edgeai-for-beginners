@@ -1,0 +1,372 @@
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 Module04/applied-labs/r04-t047/example.py --fixture /var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpzl8zk_k_/pass.json
+exit_code=0
+stdout:
+{
+  "case_id": "valid_apple_silicon",
+  "status": "pass",
+  "compatible": true,
+  "hardware_independent": true,
+  "guessed_missing_capabilities": false,
+  "error_code": null,
+  "mismatched_fields": [],
+  "missing_fields": [],
+  "diagnostics": [],
+  "lesson_requirement_record": {
+    "lesson_file": "Module04/05.AppleMLX.md",
+    "recorded_requirements": [
+      {
+        "field": "os",
+        "line": 54,
+        "text": "- **macOS 13.0+** (for Apple Silicon optimization)"
+      },
+      {
+        "field": "architecture_silicon",
+        "line": 56,
+        "text": "- **Apple Silicon** (M1, M2, M3, M4 series)"
+      },
+      {
+        "field": "architecture_native_arm",
+        "line": 57,
+        "text": "- **Native ARM environment** (not running under Rosetta)"
+      },
+      {
+        "field": "architecture_probe_rule",
+        "line": 633,
+        "text": "# Should output 'arm', not 'i386'"
+      },
+      {
+        "field": "backend_package",
+        "line": 65,
+        "text": "pip install mlx-lm"
+      },
+      {
+        "field": "backend_memory",
+        "line": 25,
+        "text": "MLX is designed to fully leverage Apple Silicon's unified memory architecture, making it particularly well-suited for running and fine-tuning large language models locally on Mac computers. The framework eliminates many of the compatibility issues that Mac users traditionally faced when working with LLMs."
+      }
+    ],
+    "explicit_unknowns": [
+      "Specific Apple Silicon chip generation (M1/M2/M3/M4) is illustrative, not a hard single-chip requirement.",
+      "Exact Metal GPU core count and unified memory bandwidth are not specified in System Requirements.",
+      "Wired GPU memory sysctl threshold is noted only as an optional macOS 15+ memory tuning tip."
+    ]
+  }
+}
+stderr:
+
+------------------------------------------------------------
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 Module04/applied-labs/r04-t047/example.py --fixture /var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpzl8zk_k_/boundary_13_0.json
+exit_code=0
+stdout:
+{
+  "case_id": "boundary_min_os",
+  "status": "pass",
+  "compatible": true,
+  "hardware_independent": true,
+  "guessed_missing_capabilities": false,
+  "error_code": null,
+  "mismatched_fields": [],
+  "missing_fields": [],
+  "diagnostics": [],
+  "lesson_requirement_record": {
+    "lesson_file": "Module04/05.AppleMLX.md",
+    "recorded_requirements": [
+      {
+        "field": "os",
+        "line": 54,
+        "text": "- **macOS 13.0+** (for Apple Silicon optimization)"
+      },
+      {
+        "field": "architecture_silicon",
+        "line": 56,
+        "text": "- **Apple Silicon** (M1, M2, M3, M4 series)"
+      },
+      {
+        "field": "architecture_native_arm",
+        "line": 57,
+        "text": "- **Native ARM environment** (not running under Rosetta)"
+      },
+      {
+        "field": "architecture_probe_rule",
+        "line": 633,
+        "text": "# Should output 'arm', not 'i386'"
+      },
+      {
+        "field": "backend_package",
+        "line": 65,
+        "text": "pip install mlx-lm"
+      },
+      {
+        "field": "backend_memory",
+        "line": 25,
+        "text": "MLX is designed to fully leverage Apple Silicon's unified memory architecture, making it particularly well-suited for running and fine-tuning large language models locally on Mac computers. The framework eliminates many of the compatibility issues that Mac users traditionally faced when working with LLMs."
+      }
+    ],
+    "explicit_unknowns": [
+      "Specific Apple Silicon chip generation (M1/M2/M3/M4) is illustrative, not a hard single-chip requirement.",
+      "Exact Metal GPU core count and unified memory bandwidth are not specified in System Requirements.",
+      "Wired GPU memory sysctl threshold is noted only as an optional macOS 15+ memory tuning tip."
+    ]
+  }
+}
+stderr:
+
+------------------------------------------------------------
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 Module04/applied-labs/r04-t047/example.py --fixture /var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpzl8zk_k_/arch_fail.json
+exit_code=2
+stdout:
+{
+  "case_id": "rosetta_i386",
+  "status": "fail",
+  "compatible": false,
+  "hardware_independent": true,
+  "guessed_missing_capabilities": false,
+  "error_code": "PLATFORM_MISMATCH",
+  "mismatched_fields": [
+    "architecture"
+  ],
+  "missing_fields": [],
+  "diagnostics": [
+    {
+      "field": "architecture",
+      "issue": "mismatch",
+      "detail": "Expected native ARM architecture in ['arm', 'arm64'], got 'i386'. Output 'i386' indicates Rosetta/x86 Python instead of native Apple Silicon ARM."
+    }
+  ],
+  "lesson_requirement_record": {
+    "lesson_file": "Module04/05.AppleMLX.md",
+    "recorded_requirements": [
+      {
+        "field": "os",
+        "line": 54,
+        "text": "- **macOS 13.0+** (for Apple Silicon optimization)"
+      },
+      {
+        "field": "architecture_silicon",
+        "line": 56,
+        "text": "- **Apple Silicon** (M1, M2, M3, M4 series)"
+      },
+      {
+        "field": "architecture_native_arm",
+        "line": 57,
+        "text": "- **Native ARM environment** (not running under Rosetta)"
+      },
+      {
+        "field": "architecture_probe_rule",
+        "line": 633,
+        "text": "# Should output 'arm', not 'i386'"
+      },
+      {
+        "field": "backend_package",
+        "line": 65,
+        "text": "pip install mlx-lm"
+      },
+      {
+        "field": "backend_memory",
+        "line": 25,
+        "text": "MLX is designed to fully leverage Apple Silicon's unified memory architecture, making it particularly well-suited for running and fine-tuning large language models locally on Mac computers. The framework eliminates many of the compatibility issues that Mac users traditionally faced when working with LLMs."
+      }
+    ],
+    "explicit_unknowns": [
+      "Specific Apple Silicon chip generation (M1/M2/M3/M4) is illustrative, not a hard single-chip requirement.",
+      "Exact Metal GPU core count and unified memory bandwidth are not specified in System Requirements.",
+      "Wired GPU memory sysctl threshold is noted only as an optional macOS 15+ memory tuning tip."
+    ]
+  }
+}
+stderr:
+
+------------------------------------------------------------
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 Module04/applied-labs/r04-t047/example.py --fixture /var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpzl8zk_k_/missing_backend.json
+exit_code=2
+stdout:
+{
+  "case_id": "missing_backend",
+  "status": "fail",
+  "compatible": false,
+  "hardware_independent": true,
+  "guessed_missing_capabilities": false,
+  "error_code": "MISSING_CAPABILITY",
+  "mismatched_fields": [],
+  "missing_fields": [
+    "backend"
+  ],
+  "diagnostics": [
+    {
+      "field": "backend",
+      "issue": "missing_capability",
+      "detail": "Required capability 'backend' is missing or empty; refusing to guess or infer host capability."
+    }
+  ],
+  "lesson_requirement_record": {
+    "lesson_file": "Module04/05.AppleMLX.md",
+    "recorded_requirements": [
+      {
+        "field": "os",
+        "line": 54,
+        "text": "- **macOS 13.0+** (for Apple Silicon optimization)"
+      },
+      {
+        "field": "architecture_silicon",
+        "line": 56,
+        "text": "- **Apple Silicon** (M1, M2, M3, M4 series)"
+      },
+      {
+        "field": "architecture_native_arm",
+        "line": 57,
+        "text": "- **Native ARM environment** (not running under Rosetta)"
+      },
+      {
+        "field": "architecture_probe_rule",
+        "line": 633,
+        "text": "# Should output 'arm', not 'i386'"
+      },
+      {
+        "field": "backend_package",
+        "line": 65,
+        "text": "pip install mlx-lm"
+      },
+      {
+        "field": "backend_memory",
+        "line": 25,
+        "text": "MLX is designed to fully leverage Apple Silicon's unified memory architecture, making it particularly well-suited for running and fine-tuning large language models locally on Mac computers. The framework eliminates many of the compatibility issues that Mac users traditionally faced when working with LLMs."
+      }
+    ],
+    "explicit_unknowns": [
+      "Specific Apple Silicon chip generation (M1/M2/M3/M4) is illustrative, not a hard single-chip requirement.",
+      "Exact Metal GPU core count and unified memory bandwidth are not specified in System Requirements.",
+      "Wired GPU memory sysctl threshold is noted only as an optional macOS 15+ memory tuning tip."
+    ]
+  }
+}
+stderr:
+
+------------------------------------------------------------
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 Module04/applied-labs/r04-t047/example.py --fixture /var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpzl8zk_k_/bad_ver.json
+exit_code=1
+stdout:
+
+stderr:
+{
+  "status": "error",
+  "error_code": "INVALID_INPUT",
+  "message": "Invalid os_version format 'invalid'; expected major.minor (e.g. '14.5')."
+}
+------------------------------------------------------------
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 Module04/applied-labs/r04-t047/example.py --sequence
+exit_code=0
+stdout:
+{
+  "hardware_independent": true,
+  "lesson_file": "Module04/05.AppleMLX.md",
+  "recorded_requirements": [
+    {
+      "field": "os",
+      "line": 54,
+      "text": "- **macOS 13.0+** (for Apple Silicon optimization)"
+    },
+    {
+      "field": "architecture_silicon",
+      "line": 56,
+      "text": "- **Apple Silicon** (M1, M2, M3, M4 series)"
+    },
+    {
+      "field": "architecture_native_arm",
+      "line": 57,
+      "text": "- **Native ARM environment** (not running under Rosetta)"
+    },
+    {
+      "field": "architecture_probe_rule",
+      "line": 633,
+      "text": "# Should output 'arm', not 'i386'"
+    },
+    {
+      "field": "backend_package",
+      "line": 65,
+      "text": "pip install mlx-lm"
+    },
+    {
+      "field": "backend_memory",
+      "line": 25,
+      "text": "MLX is designed to fully leverage Apple Silicon's unified memory architecture, making it particularly well-suited for running and fine-tuning large language models locally on Mac computers. The framework eliminates many of the compatibility issues that Mac users traditionally faced when working with LLMs."
+    }
+  ],
+  "explicit_unknowns": [
+    "Specific Apple Silicon chip generation (M1/M2/M3/M4) is illustrative, not a hard single-chip requirement.",
+    "Exact Metal GPU core count and unified memory bandwidth are not specified in System Requirements.",
+    "Wired GPU memory sysctl threshold is noted only as an optional macOS 15+ memory tuning tip."
+  ],
+  "saw_documented_failure": true,
+  "recovered_on_valid_input": true,
+  "steps": [
+    {
+      "case_id": "step_1_missing_backend",
+      "input": {
+        "case_id": "step_1_missing_backend",
+        "os": "macOS",
+        "os_version": "14.5",
+        "architecture": "arm64"
+      },
+      "status": "fail",
+      "compatible": false,
+      "error_code": "MISSING_CAPABILITY",
+      "mismatched_fields": [],
+      "missing_fields": [
+        "backend"
+      ],
+      "diagnostics": [
+        {
+          "field": "backend",
+          "issue": "missing_capability",
+          "detail": "Required capability 'backend' is missing or empty; refusing to guess or infer host capability."
+        }
+      ],
+      "recovery_note": "Expected failure recorded without guessing missing fields or mutating checker state."
+    },
+    {
+      "case_id": "step_2_rosetta_architecture",
+      "input": {
+        "case_id": "step_2_rosetta_architecture",
+        "os": "macOS",
+        "os_version": "14.5",
+        "architecture": "i386",
+        "backend": "mlx"
+      },
+      "status": "fail",
+      "compatible": false,
+      "error_code": "PLATFORM_MISMATCH",
+      "mismatched_fields": [
+        "architecture"
+      ],
+      "missing_fields": [],
+      "diagnostics": [
+        {
+          "field": "architecture",
+          "issue": "mismatch",
+          "detail": "Expected native ARM architecture in ['arm', 'arm64'], got 'i386'. Output 'i386' indicates Rosetta/x86 Python instead of native Apple Silicon ARM."
+        }
+      ],
+      "recovery_note": "Expected failure recorded without guessing missing fields or mutating checker state."
+    },
+    {
+      "case_id": "step_3_recovered_valid_apple_silicon",
+      "input": {
+        "case_id": "step_3_recovered_valid_apple_silicon",
+        "os": "macOS",
+        "os_version": "14.5",
+        "architecture": "arm64",
+        "backend": "mlx"
+      },
+      "status": "pass",
+      "compatible": true,
+      "error_code": null,
+      "mismatched_fields": [],
+      "missing_fields": [],
+      "diagnostics": [],
+      "recovery_note": "Clean stateless recovery on the next valid Apple Silicon MLX manifest."
+    }
+  ]
+}
+stderr:
+
+------------------------------------------------------------
