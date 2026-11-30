@@ -1,0 +1,32 @@
+=== TASK R04-T023 AUTOMATED CHECK SUMMARY ===
+Python: 3.14.10 (v3.14.10:b703b2c5e70, Oct 25 2026, 14:17:53) [Clang 21.0.0 (clang-2100.1.1.101)]
+Git: git version 2.56.0
+Platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+Inputs: RAM budget = 6.0 GB, Context = 1024 tokens
+Expected Eligible: ['fixture-a']
+Actual Direct Eligible: ['fixture-a']
+Actual Table Eligible: ['fixture-a']
+Consensus: True
+Exclusion Details: {'fixture-b': ['RAM requirement (8.0 GB) exceeds budget (6.0 GB)']}
+
+Unit Test Run:
+test_both_models_admitted_under_ample_budget (test_example.TestModelManifestSelection.test_both_models_admitted_under_ample_budget)
+Scenario where both fixtures meet generous resource allowances. ... ok
+test_boundary_exact_context_threshold (test_example.TestModelManifestSelection.test_boundary_exact_context_threshold)
+Boundary test: Requested context exactly equals Fixture A's capacity (2048 tokens). ... ok
+test_boundary_exact_ram_threshold (test_example.TestModelManifestSelection.test_boundary_exact_ram_threshold)
+Boundary test: RAM budget exactly equals Fixture A's requirement (4.0 GB). ... ok
+test_canonical_scenario_admits_only_fixture_a (test_example.TestModelManifestSelection.test_canonical_scenario_admits_only_fixture_a)
+Contract requirement: ... ok
+test_deliberate_faulty_selector_detection (test_example.TestModelManifestSelection.test_deliberate_faulty_selector_detection)
+Verification requirement: ... ok
+test_multiple_failure_reasons (test_example.TestModelManifestSelection.test_multiple_failure_reasons)
+Failure scenario: Model failing both RAM budget and context requirement. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+
+STATUS: PASS
