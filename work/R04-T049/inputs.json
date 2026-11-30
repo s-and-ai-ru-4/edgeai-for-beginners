@@ -1,0 +1,31 @@
+{
+  "normal_pass_copilot_plus": {
+    "case_id": "valid_copilot_plus",
+    "os": "Windows 11",
+    "architecture": "copilot-plus-npu",
+    "backend": "DirectML"
+  },
+  "boundary_alias_under_strict_mode": {
+    "case_id": "alias_strict_check",
+    "os": "Windows 11",
+    "architecture": "NPU",
+    "backend": "DirectML"
+  },
+  "failure_changed_arch_cpu_only": {
+    "case_id": "cpu_only_arch",
+    "os": "windows-11",
+    "architecture": "cpu-only",
+    "backend": "windows-ml"
+  },
+  "failure_missing_backend": {
+    "case_id": "missing_backend",
+    "os": "windows-11",
+    "architecture": "copilot-plus-npu"
+  },
+  "failure_unsupported_os_linux": {
+    "case_id": "unsupported_linux",
+    "os": "linux",
+    "architecture": "copilot-plus-npu",
+    "backend": "windows-ml"
+  }
+}

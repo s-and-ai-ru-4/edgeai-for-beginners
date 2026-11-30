@@ -1,0 +1,45 @@
+Negative control mutation: skipped reporting missing `backend` instead of failing closed.
+Exit code: 1
+
+
+test_changed_architecture_fails_with_mismatched_field (test_example.PhiSilicaPlatformCheckTests.test_changed_architecture_fails_with_mismatched_field) ... ok
+test_cli_fresh_process_experiment_and_fixture_exit_codes (test_example.PhiSilicaPlatformCheckTests.test_cli_fresh_process_experiment_and_fixture_exit_codes) ... FAIL
+test_matching_fixture_passes_independently_of_host_hardware (test_example.PhiSilicaPlatformCheckTests.test_matching_fixture_passes_independently_of_host_hardware) ... ok
+test_missing_capability_reported_rather_than_guessed (test_example.PhiSilicaPlatformCheckTests.test_missing_capability_reported_rather_than_guessed) ... FAIL
+test_requirements_read_directly_from_lesson_markdown (test_example.PhiSilicaPlatformCheckTests.test_requirements_read_directly_from_lesson_markdown) ... ok
+test_three_controlled_configurations_tradeoff_experiment (test_example.PhiSilicaPlatformCheckTests.test_three_controlled_configurations_tradeoff_experiment) ... FAIL
+
+======================================================================
+FAIL: test_cli_fresh_process_experiment_and_fixture_exit_codes (test_example.PhiSilicaPlatformCheckTests.test_cli_fresh_process_experiment_and_fixture_exit_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpsh99s15p/neg_lab/test_example.py", line 129, in test_cli_fresh_process_experiment_and_fixture_exit_codes
+    self.assertEqual(exp.returncode, 0, msg=exp.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_missing_capability_reported_rather_than_guessed (test_example.PhiSilicaPlatformCheckTests.test_missing_capability_reported_rather_than_guessed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpsh99s15p/neg_lab/test_example.py", line 86, in test_missing_capability_reported_rather_than_guessed
+    self.assertEqual(result["status"], "fail")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pass' != 'fail'
+- pass
++ fail
+
+
+======================================================================
+FAIL: test_three_controlled_configurations_tradeoff_experiment (test_example.PhiSilicaPlatformCheckTests.test_three_controlled_configurations_tradeoff_experiment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpsh99s15p/neg_lab/test_example.py", line 104, in test_three_controlled_configurations_tradeoff_experiment
+    self.assertEqual(strict["exact_contract_matches"], 7)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 7
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.026s
+
+FAILED (failures=3)
