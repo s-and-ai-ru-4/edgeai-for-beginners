@@ -1,0 +1,20 @@
+[
+  {
+    "scenario": "check_dispatched_tools",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "matched": true
+  },
+  {
+    "scenario": "check_rejected_resources",
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "matched": true
+  },
+  {
+    "scenario": "check_experiment_evaluation",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "matched": true
+  }
+]

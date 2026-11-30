@@ -1,0 +1,136 @@
+$ python3 Module06/applied-labs/r04-t059/example.py --client-caps tools resources --server-caps tools prompts --call tools
+Exit: 0
+STDOUT:
+{
+  "client_capabilities": [
+    "resources",
+    "tools"
+  ],
+  "server_capabilities": [
+    "prompts",
+    "tools"
+  ],
+  "negotiated_capabilities": [
+    "tools"
+  ],
+  "invocation_attempt": {
+    "status": "dispatched",
+    "capability": "tools",
+    "dispatched": true,
+    "result": "Dispatched 'tools' execution successfully.",
+    "payload": {}
+  }
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module06/applied-labs/r04-t059/example.py --client-caps tools resources --server-caps tools prompts --call resources
+Exit: 2
+STDOUT:
+{
+  "client_capabilities": [
+    "resources",
+    "tools"
+  ],
+  "server_capabilities": [
+    "prompts",
+    "tools"
+  ],
+  "negotiated_capabilities": [
+    "tools"
+  ],
+  "invocation_attempt": {
+    "status": "rejected",
+    "capability": "resources",
+    "dispatched": false,
+    "error": "Capability 'resources' was not negotiated. Active negotiated capabilities: ['tools']."
+  }
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module06/applied-labs/r04-t059/example.py --experiment
+Exit: 0
+STDOUT:
+{
+  "experiment": "capability_negotiation_controlled_evaluation",
+  "configurations_evaluated": 3,
+  "results": [
+    {
+      "config_id": "config_1_minimal",
+      "name": "Minimal Homogeneous",
+      "client_capabilities": [
+        "tools"
+      ],
+      "server_capabilities": [
+        "tools"
+      ],
+      "negotiated_capabilities": [
+        "tools"
+      ],
+      "negotiated_cardinality": 1,
+      "total_calls_tested": 3,
+      "dispatched_count": 1,
+      "rejected_count": 2,
+      "gating_accuracy_pct": 100.0,
+      "negotiation_time_microseconds": 0.708
+    },
+    {
+      "config_id": "config_2_canonical",
+      "name": "Canonical Heterogeneous (Lesson Contract)",
+      "client_capabilities": [
+        "resources",
+        "tools"
+      ],
+      "server_capabilities": [
+        "prompts",
+        "tools"
+      ],
+      "negotiated_capabilities": [
+        "tools"
+      ],
+      "negotiated_cardinality": 1,
+      "total_calls_tested": 3,
+      "dispatched_count": 1,
+      "rejected_count": 2,
+      "gating_accuracy_pct": 100.0,
+      "negotiation_time_microseconds": 0.5
+    },
+    {
+      "config_id": "config_3_extended",
+      "name": "Extended Multi-Capability",
+      "client_capabilities": [
+        "logging",
+        "prompts",
+        "resources",
+        "tools"
+      ],
+      "server_capabilities": [
+        "context",
+        "prompts",
+        "resources",
+        "tools"
+      ],
+      "negotiated_capabilities": [
+        "prompts",
+        "resources",
+        "tools"
+      ],
+      "negotiated_cardinality": 3,
+      "total_calls_tested": 6,
+      "dispatched_count": 3,
+      "rejected_count": 3,
+      "gating_accuracy_pct": 100.0,
+      "negotiation_time_microseconds": 0.5
+    }
+  ],
+  "trade_off_analysis": "Observation: Config 1 and Config 2 both produce a minimal negotiated set of cardinality 1 (tools), successfully rejecting unnegotiated calls (resources, prompts) with 100% gating precision. Config 3 increases client-server functional overlap (cardinality 3), permitting tools, resources, and prompts while strictly isolating unshared capabilities (logging, context, auth). Pre-dispatch validation overhead remains negligible across all synthetic sizes."
+}
+
+STDERR:
+
+------------------------------------------------------------

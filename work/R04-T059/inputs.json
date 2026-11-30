@@ -1,0 +1,40 @@
+[
+  {
+    "scenario": "check_dispatched_tools",
+    "command": [
+      "python3",
+      "Module06/applied-labs/r04-t059/example.py",
+      "--client-caps",
+      "tools",
+      "resources",
+      "--server-caps",
+      "tools",
+      "prompts",
+      "--call",
+      "tools"
+    ]
+  },
+  {
+    "scenario": "check_rejected_resources",
+    "command": [
+      "python3",
+      "Module06/applied-labs/r04-t059/example.py",
+      "--client-caps",
+      "tools",
+      "resources",
+      "--server-caps",
+      "tools",
+      "prompts",
+      "--call",
+      "resources"
+    ]
+  },
+  {
+    "scenario": "check_experiment_evaluation",
+    "command": [
+      "python3",
+      "Module06/applied-labs/r04-t059/example.py",
+      "--experiment"
+    ]
+  }
+]

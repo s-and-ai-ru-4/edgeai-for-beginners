@@ -1,0 +1,15 @@
+test_canonical_negotiation_admits_tools_rejects_resources (test_example.CapabilityNegotiationTests)
+Verifies core contract: client {tools, resources} + server {tools, prompts} -> negotiates {tools}. ... ok
+test_cli_execution_fresh_process (test_example.CapabilityNegotiationTests)
+Fresh-process CLI check verifies exit 0 on negotiated call and exit 2 on unnegotiated call. ... ok
+test_controlled_experiment_correctness_and_tradeoffs (test_example.CapabilityNegotiationTests)
+Validates the 3-configuration evaluation experiment. ... ok
+test_empty_intersection_rejects_everything (test_example.CapabilityNegotiationTests)
+Disjoint capability sets result in empty negotiation and full rejection. ... ok
+test_reject_prompts_before_dispatch (test_example.CapabilityNegotiationTests)
+Server-only capability ('prompts') is also rejected because client did not advertise it. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.069s
+
+OK
