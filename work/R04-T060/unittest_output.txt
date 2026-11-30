@@ -1,0 +1,15 @@
+test_cli_execution_fresh_process (test_example.PhiModelManifestSelectionTests)
+Fresh-process CLI check verifies standard execution and --questions flag. ... ok
+test_negative_budget_raises_value_error (test_example.PhiModelManifestSelectionTests)
+Validates that non-positive budgets or contexts are rejected. ... ok
+test_question_1_predict_output (test_example.PhiModelManifestSelectionTests)
+Applied Question 1 check: Budget 6.0 GB RAM and 1024 context admits only Fixture-A. ... ok
+test_question_2_diagnose_failure (test_example.PhiModelManifestSelectionTests)
+Applied Question 2 check: Requesting context 4096 under 6.0 GB RAM diagnoses independent failures. ... ok
+test_question_3_choose_boundary_policy (test_example.PhiModelManifestSelectionTests)
+Applied Question 3 check: Inclusive equality admits model whose RAM matches budget exactly. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.046s
+
+OK

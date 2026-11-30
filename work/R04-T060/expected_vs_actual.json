@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "check_default_admits_only_a",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "matched": true
+  },
+  {
+    "scenario": "check_boundary_exact_match",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "matched": true
+  },
+  {
+    "scenario": "check_both_fail_diagnostics",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "matched": true
+  },
+  {
+    "scenario": "check_questions_flag",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "matched": true
+  }
+]

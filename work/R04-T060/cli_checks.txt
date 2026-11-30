@@ -1,0 +1,155 @@
+$ python3 Module02/applied-labs/r04-t060/example.py --ram-budget 6.0 --context 1024
+Exit: 0
+STDOUT:
+{
+  "ram_budget_gb": 6.0,
+  "requested_context": 1024,
+  "total_evaluated": 2,
+  "admitted_count": 1,
+  "excluded_count": 1,
+  "admitted_models": [
+    {
+      "name": "Fixture-A",
+      "family": "Phi-Synthetic-Small",
+      "description": "Synthetic small Phi-style teaching fixture",
+      "required_ram_gb": 4,
+      "max_context_window": 2048
+    }
+  ],
+  "excluded_models": [
+    {
+      "name": "Fixture-B",
+      "reasons": [
+        "Required RAM (8 GB) exceeds budget (6.0 GB)"
+      ],
+      "model": {
+        "name": "Fixture-B",
+        "family": "Phi-Synthetic-Medium",
+        "description": "Synthetic medium Phi-style teaching fixture",
+        "required_ram_gb": 8,
+        "max_context_window": 4096
+      }
+    }
+  ]
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module02/applied-labs/r04-t060/example.py --ram-budget 4.0 --context 1024
+Exit: 0
+STDOUT:
+{
+  "ram_budget_gb": 4.0,
+  "requested_context": 1024,
+  "total_evaluated": 2,
+  "admitted_count": 1,
+  "excluded_count": 1,
+  "admitted_models": [
+    {
+      "name": "Fixture-A",
+      "family": "Phi-Synthetic-Small",
+      "description": "Synthetic small Phi-style teaching fixture",
+      "required_ram_gb": 4,
+      "max_context_window": 2048
+    }
+  ],
+  "excluded_models": [
+    {
+      "name": "Fixture-B",
+      "reasons": [
+        "Required RAM (8 GB) exceeds budget (4.0 GB)"
+      ],
+      "model": {
+        "name": "Fixture-B",
+        "family": "Phi-Synthetic-Medium",
+        "description": "Synthetic medium Phi-style teaching fixture",
+        "required_ram_gb": 8,
+        "max_context_window": 4096
+      }
+    }
+  ]
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module02/applied-labs/r04-t060/example.py --ram-budget 6.0 --context 4096
+Exit: 0
+STDOUT:
+{
+  "ram_budget_gb": 6.0,
+  "requested_context": 4096,
+  "total_evaluated": 2,
+  "admitted_count": 0,
+  "excluded_count": 2,
+  "admitted_models": [],
+  "excluded_models": [
+    {
+      "name": "Fixture-A",
+      "reasons": [
+        "Max context window (2048) is smaller than requested context (4096)"
+      ],
+      "model": {
+        "name": "Fixture-A",
+        "family": "Phi-Synthetic-Small",
+        "description": "Synthetic small Phi-style teaching fixture",
+        "required_ram_gb": 4,
+        "max_context_window": 2048
+      }
+    },
+    {
+      "name": "Fixture-B",
+      "reasons": [
+        "Required RAM (8 GB) exceeds budget (6.0 GB)"
+      ],
+      "model": {
+        "name": "Fixture-B",
+        "family": "Phi-Synthetic-Medium",
+        "description": "Synthetic medium Phi-style teaching fixture",
+        "required_ram_gb": 8,
+        "max_context_window": 4096
+      }
+    }
+  ]
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module02/applied-labs/r04-t060/example.py --questions
+Exit: 0
+STDOUT:
+[
+  {
+    "question_id": "Q1_predict_output",
+    "topic": "Predict an output",
+    "question": "Given Fixture A (RAM 4 GB, context 2048) and Fixture B (RAM 8 GB, context 4096) with a RAM budget of 6.0 GB and requested context of 1024 tokens, which models are admitted?",
+    "answer": "Only Fixture-A is admitted (admitted_models: ['Fixture-A']). Fixture-B is excluded.",
+    "rationale": "Fixture-A satisfies both constraints (RAM: 4 <= 6.0 GB; context: 2048 >= 1024). Fixture-B requires 8 GB RAM which exceeds the 6.0 GB budget, despite satisfying the context requirement.",
+    "executable_check": "test_question_1_predict_output"
+  },
+  {
+    "question_id": "Q2_diagnose_failure",
+    "topic": "Diagnose a failure",
+    "question": "Why does requesting a context of 4096 tokens under a 6.0 GB RAM budget fail to admit either model?",
+    "answer": "Both models are excluded: Fixture-A fails on context window (2048 < 4096), while Fixture-B fails on RAM budget (8 > 6.0).",
+    "rationale": "The filter independently checks both constraints. Fixture-A's context capacity is exceeded, and Fixture-B's memory footprint exceeds available system memory.",
+    "executable_check": "test_question_2_diagnose_failure"
+  },
+  {
+    "question_id": "Q3_choose_boundary_policy",
+    "topic": "Choose a boundary policy",
+    "question": "If a model's required RAM exactly equals the budget (e.g. 4.0 GB required with a 4.0 GB budget), does the policy admit or reject it?",
+    "answer": "The policy admits the model under inclusive boundary equality (required_ram <= ram_budget).",
+    "rationale": "Inclusive equality allows fully provisioned allocations without artificial buffer waste. At 4.0 GB RAM budget and 1024 context, Fixture-A is admitted cleanly.",
+    "executable_check": "test_question_3_choose_boundary_policy"
+  }
+]
+
+STDERR:
+
+------------------------------------------------------------

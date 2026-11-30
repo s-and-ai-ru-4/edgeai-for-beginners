@@ -1,0 +1,43 @@
+[
+  {
+    "scenario": "check_default_admits_only_a",
+    "command": [
+      "python3",
+      "Module02/applied-labs/r04-t060/example.py",
+      "--ram-budget",
+      "6.0",
+      "--context",
+      "1024"
+    ]
+  },
+  {
+    "scenario": "check_boundary_exact_match",
+    "command": [
+      "python3",
+      "Module02/applied-labs/r04-t060/example.py",
+      "--ram-budget",
+      "4.0",
+      "--context",
+      "1024"
+    ]
+  },
+  {
+    "scenario": "check_both_fail_diagnostics",
+    "command": [
+      "python3",
+      "Module02/applied-labs/r04-t060/example.py",
+      "--ram-budget",
+      "6.0",
+      "--context",
+      "4096"
+    ]
+  },
+  {
+    "scenario": "check_questions_flag",
+    "command": [
+      "python3",
+      "Module02/applied-labs/r04-t060/example.py",
+      "--questions"
+    ]
+  }
+]
