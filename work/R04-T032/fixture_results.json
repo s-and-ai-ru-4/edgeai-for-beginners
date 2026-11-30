@@ -1,0 +1,413 @@
+{
+  "fixture_scope": "local_contract_fixture_only_not_mcp_transport",
+  "allowed_tools": [
+    "add",
+    "multiply"
+  ],
+  "total_cases": 14,
+  "all_passed": true,
+  "cases": [
+    {
+      "id": "valid_add",
+      "category": "valid",
+      "description": "Smallest canonical valid add(2, 3) call",
+      "request_json": "{\"tool\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3}}",
+      "expected": {
+        "ok": true,
+        "result": 5,
+        "error_code": null,
+        "executed_tools": [
+          "add"
+        ]
+      },
+      "actual": {
+        "response": {
+          "ok": true,
+          "tool": "add",
+          "result": 5,
+          "error": null
+        },
+        "executed_tools": [
+          "add"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "valid_multiply",
+      "category": "valid",
+      "description": "Smallest canonical valid multiply(2, 3) call",
+      "request_json": "{\"tool\": \"multiply\", \"arguments\": {\"a\": 2, \"b\": 3}}",
+      "expected": {
+        "ok": true,
+        "result": 6,
+        "error_code": null,
+        "executed_tools": [
+          "multiply"
+        ]
+      },
+      "actual": {
+        "response": {
+          "ok": true,
+          "tool": "multiply",
+          "result": 6,
+          "error": null
+        },
+        "executed_tools": [
+          "multiply"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "boundary_add_zero",
+      "category": "boundary",
+      "description": "Additive zero identity boundary add(0, 0)",
+      "request_json": "{\"tool\": \"add\", \"arguments\": {\"a\": 0, \"b\": 0}}",
+      "expected": {
+        "ok": true,
+        "result": 0,
+        "error_code": null,
+        "executed_tools": [
+          "add"
+        ]
+      },
+      "actual": {
+        "response": {
+          "ok": true,
+          "tool": "add",
+          "result": 0,
+          "error": null
+        },
+        "executed_tools": [
+          "add"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "boundary_multiply_zero",
+      "category": "boundary",
+      "description": "Zero annihilation boundary multiply(0, 5)",
+      "request_json": "{\"tool\": \"multiply\", \"arguments\": {\"a\": 0, \"b\": 5}}",
+      "expected": {
+        "ok": true,
+        "result": 0,
+        "error_code": null,
+        "executed_tools": [
+          "multiply"
+        ]
+      },
+      "actual": {
+        "response": {
+          "ok": true,
+          "tool": "multiply",
+          "result": 0,
+          "error": null
+        },
+        "executed_tools": [
+          "multiply"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "boundary_negative_cancel",
+      "category": "boundary",
+      "description": "Signed integer cancellation boundary add(-1, 1)",
+      "request_json": "{\"tool\": \"add\", \"arguments\": {\"a\": -1, \"b\": 1}}",
+      "expected": {
+        "ok": true,
+        "result": 0,
+        "error_code": null,
+        "executed_tools": [
+          "add"
+        ]
+      },
+      "actual": {
+        "response": {
+          "ok": true,
+          "tool": "add",
+          "result": 0,
+          "error": null
+        },
+        "executed_tools": [
+          "add"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "boundary_finite_float",
+      "category": "boundary",
+      "description": "Finite float boundary multiply(2.5, 4)",
+      "request_json": "{\"tool\": \"multiply\", \"arguments\": {\"a\": 2.5, \"b\": 4}}",
+      "expected": {
+        "ok": true,
+        "result": 10.0,
+        "error_code": null,
+        "executed_tools": [
+          "multiply"
+        ]
+      },
+      "actual": {
+        "response": {
+          "ok": true,
+          "tool": "multiply",
+          "result": 10.0,
+          "error": null
+        },
+        "executed_tools": [
+          "multiply"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "invalid_unknown_tool",
+      "category": "invalid",
+      "description": "Unlisted tool 'divide' rejected by allowlist with zero executions",
+      "request_json": "{\"tool\": \"divide\", \"arguments\": {\"a\": 6, \"b\": 2}}",
+      "expected": {
+        "ok": false,
+        "result": null,
+        "error_code": "UNKNOWN_TOOL",
+        "executed_tools": []
+      },
+      "actual": {
+        "response": {
+          "ok": false,
+          "tool": "divide",
+          "result": null,
+          "error": {
+            "code": "UNKNOWN_TOOL",
+            "message": "Tool 'divide' is not in the explicit allowlist.",
+            "details": {
+              "requested_tool": "divide",
+              "allowed_tools": [
+                "add",
+                "multiply"
+              ]
+            }
+          }
+        },
+        "executed_tools": []
+      },
+      "passed": true
+    },
+    {
+      "id": "invalid_tool_case_boundary",
+      "category": "invalid",
+      "description": "Case mismatch 'ADD' rejected by case-sensitive allowlist",
+      "request_json": "{\"tool\": \"ADD\", \"arguments\": {\"a\": 2, \"b\": 3}}",
+      "expected": {
+        "ok": false,
+        "result": null,
+        "error_code": "UNKNOWN_TOOL",
+        "executed_tools": []
+      },
+      "actual": {
+        "response": {
+          "ok": false,
+          "tool": "ADD",
+          "result": null,
+          "error": {
+            "code": "UNKNOWN_TOOL",
+            "message": "Tool 'ADD' is not in the explicit allowlist.",
+            "details": {
+              "requested_tool": "ADD",
+              "allowed_tools": [
+                "add",
+                "multiply"
+              ]
+            }
+          }
+        },
+        "executed_tools": []
+      },
+      "passed": true
+    },
+    {
+      "id": "invalid_string_a",
+      "category": "invalid",
+      "description": "Numeric string a='2' rejected without implicit coercion",
+      "request_json": "{\"tool\": \"add\", \"arguments\": {\"a\": \"2\", \"b\": 3}}",
+      "expected": {
+        "ok": false,
+        "result": null,
+        "error_code": "INVALID_ARGUMENTS",
+        "executed_tools": []
+      },
+      "actual": {
+        "response": {
+          "ok": false,
+          "tool": "add",
+          "result": null,
+          "error": {
+            "code": "INVALID_ARGUMENTS",
+            "message": "Numeric validation failed for one or more arguments.",
+            "details": {
+              "invalid_fields": [
+                {
+                  "field": "a",
+                  "received_type": "str",
+                  "reason": "must be a finite int or float (bool, str, null, NaN, and Infinity are rejected)"
+                }
+              ]
+            }
+          }
+        },
+        "executed_tools": []
+      },
+      "passed": true
+    },
+    {
+      "id": "invalid_bool_a",
+      "category": "invalid",
+      "description": "Boolean a=true rejected despite Python bool subclassing int",
+      "request_json": "{\"tool\": \"add\", \"arguments\": {\"a\": true, \"b\": 3}}",
+      "expected": {
+        "ok": false,
+        "result": null,
+        "error_code": "INVALID_ARGUMENTS",
+        "executed_tools": []
+      },
+      "actual": {
+        "response": {
+          "ok": false,
+          "tool": "add",
+          "result": null,
+          "error": {
+            "code": "INVALID_ARGUMENTS",
+            "message": "Numeric validation failed for one or more arguments.",
+            "details": {
+              "invalid_fields": [
+                {
+                  "field": "a",
+                  "received_type": "bool",
+                  "reason": "must be a finite int or float (bool, str, null, NaN, and Infinity are rejected)"
+                }
+              ]
+            }
+          }
+        },
+        "executed_tools": []
+      },
+      "passed": true
+    },
+    {
+      "id": "invalid_missing_b",
+      "category": "invalid",
+      "description": "Missing required argument 'b' rejected before execution",
+      "request_json": "{\"tool\": \"multiply\", \"arguments\": {\"a\": 2}}",
+      "expected": {
+        "ok": false,
+        "result": null,
+        "error_code": "INVALID_ARGUMENTS",
+        "executed_tools": []
+      },
+      "actual": {
+        "response": {
+          "ok": false,
+          "tool": "multiply",
+          "result": null,
+          "error": {
+            "code": "INVALID_ARGUMENTS",
+            "message": "Arguments must contain exactly the keys 'a' and 'b'.",
+            "details": {
+              "missing_keys": [
+                "b"
+              ],
+              "extra_keys": []
+            }
+          }
+        },
+        "executed_tools": []
+      },
+      "passed": true
+    },
+    {
+      "id": "invalid_extra_arg",
+      "category": "invalid",
+      "description": "Unexpected extra argument 'c' rejected by strict schema",
+      "request_json": "{\"tool\": \"add\", \"arguments\": {\"a\": 2, \"b\": 3, \"c\": 4}}",
+      "expected": {
+        "ok": false,
+        "result": null,
+        "error_code": "INVALID_ARGUMENTS",
+        "executed_tools": []
+      },
+      "actual": {
+        "response": {
+          "ok": false,
+          "tool": "add",
+          "result": null,
+          "error": {
+            "code": "INVALID_ARGUMENTS",
+            "message": "Arguments must contain exactly the keys 'a' and 'b'.",
+            "details": {
+              "missing_keys": [],
+              "extra_keys": [
+                "c"
+              ]
+            }
+          }
+        },
+        "executed_tools": []
+      },
+      "passed": true
+    },
+    {
+      "id": "invalid_json_syntax",
+      "category": "invalid",
+      "description": "Truncated JSON payload rejected as INVALID_JSON",
+      "request_json": "{\"tool\": \"add\", \"arguments\": {\"a\": 2, \"b\":",
+      "expected": {
+        "ok": false,
+        "result": null,
+        "error_code": "INVALID_JSON",
+        "executed_tools": []
+      },
+      "actual": {
+        "response": {
+          "ok": false,
+          "tool": null,
+          "result": null,
+          "error": {
+            "code": "INVALID_JSON",
+            "message": "Malformed or non-standard JSON payload: Expecting value: line 1 column 43 (char 42)",
+            "details": {}
+          }
+        },
+        "executed_tools": []
+      },
+      "passed": true
+    },
+    {
+      "id": "invalid_json_nan",
+      "category": "invalid",
+      "description": "Non-standard JSON constant NaN rejected as INVALID_JSON",
+      "request_json": "{\"tool\": \"add\", \"arguments\": {\"a\": NaN, \"b\": 3}}",
+      "expected": {
+        "ok": false,
+        "result": null,
+        "error_code": "INVALID_JSON",
+        "executed_tools": []
+      },
+      "actual": {
+        "response": {
+          "ok": false,
+          "tool": null,
+          "result": null,
+          "error": {
+            "code": "INVALID_JSON",
+            "message": "Malformed or non-standard JSON payload: Non-standard JSON numeric constant is not allowed: NaN",
+            "details": {}
+          }
+        },
+        "executed_tools": []
+      },
+      "passed": true
+    }
+  ]
+}

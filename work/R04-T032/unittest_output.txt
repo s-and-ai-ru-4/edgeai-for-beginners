@@ -1,0 +1,17 @@
+$ python3 -m unittest discover -s Module08/applied-labs/r04-t032 -p "test_*.py" -v
+test_argument_schema_and_non_finite_boundaries (test_example.LocalToolDispatchContractTests) ... ok
+test_builtin_fixture_suite_covers_all_categories (test_example.LocalToolDispatchContractTests) ... ok
+test_cli_exit_codes_for_valid_and_invalid_calls (test_example.LocalToolDispatchContractTests) ... ok
+test_failed_call_cannot_execute_another_tool (test_example.LocalToolDispatchContractTests) ... ok
+test_float_overflow_returns_structured_error (test_example.LocalToolDispatchContractTests) ... ok
+test_malformed_json_and_request_envelope_errors (test_example.LocalToolDispatchContractTests) ... ok
+test_numeric_boundary_valid_cases (test_example.LocalToolDispatchContractTests) ... ok
+test_smallest_valid_add_and_multiply (test_example.LocalToolDispatchContractTests) ... ok
+test_string_a_and_non_numeric_argument_boundaries (test_example.LocalToolDispatchContractTests) ... ok
+test_unknown_tool_and_allowlist_boundaries (test_example.LocalToolDispatchContractTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+EXIT_CODE=0
