@@ -1,0 +1,5 @@
+Stored records after adding A, B, C, D (max_size=3):
+  assistant: B: a protocol for connecting AI apps to tools.
+  user: C: does it work with small models?
+  assistant: D: yes, SLMs can use MCP tools too.
+Memory size after clearing the returned copy: 3

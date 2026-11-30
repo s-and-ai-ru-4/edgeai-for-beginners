@@ -1,0 +1,14 @@
+test_get_records_returns_a_new_list_each_call (test_example.BoundedConversationMemoryCopySemanticsTests) ... ok
+test_mutating_returned_list_does_not_alter_stored_memory (test_example.BoundedConversationMemoryCopySemanticsTests) ... ok
+test_empty_role_is_rejected (test_example.BoundedConversationMemoryInvalidInputTests) ... ok
+test_max_size_of_zero_is_rejected (test_example.BoundedConversationMemoryInvalidInputTests) ... ok
+test_negative_max_size_is_rejected (test_example.BoundedConversationMemoryInvalidInputTests) ... ok
+test_adding_fewer_than_max_size_keeps_everything (test_example.BoundedConversationMemoryRetentionTests) ... ok
+test_empty_memory_returns_empty_list (test_example.BoundedConversationMemoryRetentionTests) ... ok
+test_exactly_max_size_records_are_all_kept (test_example.BoundedConversationMemoryRetentionTests) ... ok
+test_retains_last_three_of_four_in_arrival_order (test_example.BoundedConversationMemoryRetentionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
