@@ -1,0 +1,11 @@
+test_cli_execution_fresh_process (test_example.PreflightStateTraceTests) ... ok
+test_complete_fixture_records_passing_state_trace (test_example.PreflightStateTraceTests) ... ok
+test_missing_config_field_records_step2_failure_and_invariant (test_example.PreflightStateTraceTests) ... ok
+test_missing_executable_records_step1_failure_and_invariant (test_example.PreflightStateTraceTests) ... ok
+test_secret_redaction_never_leaks_raw_values (test_example.PreflightStateTraceTests) ... ok
+test_trace_invariant_detector_catches_inconsistencies (test_example.PreflightStateTraceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.025s
+
+OK

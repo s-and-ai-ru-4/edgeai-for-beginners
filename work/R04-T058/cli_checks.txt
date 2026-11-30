@@ -1,0 +1,164 @@
+$ python3 Module03/applied-labs/r04-t058/example.py --config {"model_path": "./models/phi4-mini.gguf", "runtime_port": 8080, "api_key": "secret_demo"} --required-execs python3 --required-fields model_path runtime_port
+Exit: 0
+STDOUT:
+{
+  "status": "pass",
+  "message": "All pipeline preflight checks passed.",
+  "state_trace": [
+    {
+      "step_index": 1,
+      "step_name": "missing_executable",
+      "description": "System PATH executable validation",
+      "status": "pass",
+      "missing": [],
+      "verified": [
+        "python3"
+      ],
+      "error_message": null
+    },
+    {
+      "step_index": 2,
+      "step_name": "missing_config_field",
+      "description": "Local configuration fields validation",
+      "status": "pass",
+      "missing_fields": [],
+      "verified_fields": [
+        "model_path",
+        "runtime_port"
+      ],
+      "error_message": null
+    },
+    {
+      "step_index": 3,
+      "step_name": "secret_sanitization",
+      "description": "Redaction of sensitive credentials and tokens",
+      "status": "pass",
+      "redactions_applied": 1,
+      "raw_secrets_exposed": 0,
+      "error_message": null
+    }
+  ],
+  "sanitized_config": {
+    "model_path": "./models/phi4-mini.gguf",
+    "runtime_port": 8080,
+    "api_key": "***REDACTED***"
+  },
+  "invariant_verification": {
+    "holds": true,
+    "detail": "Invariant verified: state trace strictly satisfies contract"
+  }
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module03/applied-labs/r04-t058/example.py --config {"model_path": "./models/phi4-mini.gguf", "runtime_port": 8080} --required-execs missing_runtime_tool --required-fields model_path runtime_port
+Exit: 2
+STDOUT:
+{
+  "status": "failure",
+  "failure_type": "missing_executable",
+  "message": "Required executable(s) missing from PATH: ['missing_runtime_tool']. Action: install or update PATH.",
+  "state_trace": [
+    {
+      "step_index": 1,
+      "step_name": "missing_executable",
+      "description": "System PATH executable validation",
+      "status": "fail",
+      "missing": [
+        "missing_runtime_tool"
+      ],
+      "verified": [],
+      "error_message": "Required executable(s) missing from PATH: ['missing_runtime_tool']. Action: install or update PATH."
+    },
+    {
+      "step_index": 2,
+      "step_name": "missing_config_field",
+      "description": "Local configuration fields validation",
+      "status": "pass",
+      "missing_fields": [],
+      "verified_fields": [
+        "model_path",
+        "runtime_port"
+      ],
+      "error_message": null
+    },
+    {
+      "step_index": 3,
+      "step_name": "secret_sanitization",
+      "description": "Redaction of sensitive credentials and tokens",
+      "status": "pass",
+      "redactions_applied": 0,
+      "raw_secrets_exposed": 0,
+      "error_message": null
+    }
+  ],
+  "sanitized_config": {
+    "model_path": "./models/phi4-mini.gguf",
+    "runtime_port": 8080
+  },
+  "invariant_verification": {
+    "holds": true,
+    "detail": "Invariant verified: state trace strictly satisfies contract"
+  }
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module03/applied-labs/r04-t058/example.py --config {"runtime_port": 8080} --required-execs python3 --required-fields model_path runtime_port
+Exit: 2
+STDOUT:
+{
+  "status": "failure",
+  "failure_type": "missing_config_field",
+  "message": "Required configuration field(s) missing or empty: ['model_path']. Action: supply configuration values.",
+  "state_trace": [
+    {
+      "step_index": 1,
+      "step_name": "missing_executable",
+      "description": "System PATH executable validation",
+      "status": "pass",
+      "missing": [],
+      "verified": [
+        "python3"
+      ],
+      "error_message": null
+    },
+    {
+      "step_index": 2,
+      "step_name": "missing_config_field",
+      "description": "Local configuration fields validation",
+      "status": "fail",
+      "missing_fields": [
+        "model_path"
+      ],
+      "verified_fields": [
+        "runtime_port"
+      ],
+      "error_message": "Required configuration field(s) missing or empty: ['model_path']. Action: supply configuration values."
+    },
+    {
+      "step_index": 3,
+      "step_name": "secret_sanitization",
+      "description": "Redaction of sensitive credentials and tokens",
+      "status": "pass",
+      "redactions_applied": 0,
+      "raw_secrets_exposed": 0,
+      "error_message": null
+    }
+  ],
+  "sanitized_config": {
+    "runtime_port": 8080
+  },
+  "invariant_verification": {
+    "holds": true,
+    "detail": "Invariant verified: state trace strictly satisfies contract"
+  }
+}
+
+STDERR:
+
+------------------------------------------------------------

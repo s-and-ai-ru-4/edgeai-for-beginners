@@ -1,0 +1,20 @@
+[
+  {
+    "scenario": "check_pass_state_trace",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "matched": true
+  },
+  {
+    "scenario": "check_missing_executable_trace",
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "matched": true
+  },
+  {
+    "scenario": "check_missing_field_trace",
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "matched": true
+  }
+]
