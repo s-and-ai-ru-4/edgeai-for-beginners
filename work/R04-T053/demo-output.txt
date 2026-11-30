@@ -1,0 +1,15 @@
+Fixture inputs: [-1, 0, 1], scale=0.1
+Quantized:      [-10, 0, 10]
+Reconstructed:  [-1.0, 0.0, 1.0]
+Exact round trip: True
+
+Direct vs. independent calculation (same inputs):
+  value=  -1 -> direct= -10, independent= -10, agrees=True
+  value=   0 -> direct=   0, independent=   0, agrees=True
+  value=   1 -> direct=  10, independent=  10, agrees=True
+
+Boundary case: value=20 clips to QUANT_MAX
+  quantize_int8(20, 0.1) = 127
+
+Failure case: nonpositive scale is rejected
+  quantize_int8(1, 0.0) raised ValueError: scale must be a positive number
