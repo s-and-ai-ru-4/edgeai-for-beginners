@@ -1,0 +1,33 @@
+=== TASK R04-T024 AUTOMATED CHECK SUMMARY ===
+Python: 3.14.10 (v3.14.10:b703b2c5e70, Oct 25 2026, 14:17:53) [Clang 21.0.0 (clang-2100.1.1.101)]
+Git: git version 2.56.0
+Platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+Client Capabilities: ['resources', 'tools']
+Server Capabilities: ['prompts', 'tools']
+Expected Negotiated: ['tools']
+Actual Negotiated: ['tools']
+Calling 'resources': REJECTED (dispatched=False)
+Calling 'tools': DISPATCHED (dispatched=True)
+Invariants Valid: True
+
+Unit Test Run:
+test_boundary_empty_and_disjoint_capabilities (test_example.TestCapabilityNegotiation.test_boundary_empty_and_disjoint_capabilities)
+Boundary test: Empty client or disjoint capabilities produce empty negotiated set. ... ok
+test_boundary_identical_capability_sets (test_example.TestCapabilityNegotiation.test_boundary_identical_capability_sets)
+Boundary test: Identical client and server capability sets. ... ok
+test_canonical_contract_negotiation_and_rejection (test_example.TestCapabilityNegotiation.test_canonical_contract_negotiation_and_rejection)
+Contract requirement: ... ok
+test_deliberate_wrong_result_fails_invariant (test_example.TestCapabilityNegotiation.test_deliberate_wrong_result_fails_invariant)
+Verification requirement: ... ok
+test_intermediate_state_trace_recorded_at_each_step (test_example.TestCapabilityNegotiation.test_intermediate_state_trace_recorded_at_each_step)
+Focus requirement: ... ok
+test_invariant_linking_intermediate_state_to_final_output (test_example.TestCapabilityNegotiation.test_invariant_linking_intermediate_state_to_final_output)
+Focus requirement: ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+
+STATUS: PASS
