@@ -1,0 +1,44 @@
+{
+  "task": "R04-T027",
+  "issue": 35,
+  "lab_dir": "Module02/applied-labs/r04-t027",
+  "lesson_file": "Module02/01.PhiFamily.md",
+  "all_pass": true,
+  "checks": {
+    "unit_tests": {
+      "passed": true,
+      "returncode": 0,
+      "test_count": 12,
+      "elapsed_s": 0.042,
+      "output": "test_all_admitted_generous_budget (test_example.TestModelManifestSelection.test_all_admitted_generous_budget)\nAmple budget admits both fixtures. ... ok\ntest_boundary_exact_context_admits_a (test_example.TestModelManifestSelection.test_boundary_exact_context_admits_a)\nRequested context exactly equals Fixture A's capacity \u2192 Fixture A admitted. ... ok\ntest_boundary_exact_ram_admits (test_example.TestModelManifestSelection.test_boundary_exact_ram_admits)\nBudget exactly equals Fixture A's requirement \u2192 Fixture A admitted. ... ok\ntest_boundary_one_below_ram_excludes_a (test_example.TestModelManifestSelection.test_boundary_one_below_ram_excludes_a)\nBudget 1 p below Fixture A's requirement \u2192 both excluded. ... ok\ntest_boundary_over_context_excludes_a (test_example.TestModelManifestSelection.test_boundary_over_context_excludes_a)\nRequesting 1 token over Fixture A's capacity \u2192 Fixture A excluded. ... ok\ntest_canonical_admits_only_fixture_a (test_example.TestModelManifestSelection.test_canonical_admits_only_fixture_a)\nRAM 6 GB / context 1024 \u2192 only Fixture A admitted. ... ok\ntest_canonical_regression_matches_published_expected (test_example.TestModelManifestSelection.test_canonical_regression_matches_published_expected)\nThe exact worked example must match the published expected values. ... ok\ntest_deliberate_missing_reason_fails_regression (test_example.TestModelManifestSelection.test_deliberate_missing_reason_fails_regression)\nA result missing the RAM reason fragment must fail the regression. ... ok\ntest_deliberate_wrong_result_fails_regression (test_example.TestModelManifestSelection.test_deliberate_wrong_result_fails_regression)\nA tampered result that admits Fixture B must fail the regression assert. ... ok\ntest_multi_failure_both_constraints (test_example.TestModelManifestSelection.test_multi_failure_both_constraints)\nEntry failing both RAM and context must list two reasons. ... ok\ntest_worked_steps_contain_input_summary (test_example.TestModelManifestSelection.test_worked_steps_contain_input_summary)\nFirst narrative step must summarise the inputs. ... ok\ntest_worked_steps_contain_pass_fail_markers (test_example.TestModelManifestSelection.test_worked_steps_contain_pass_fail_markers)\nThe narrative must include PASS/FAIL markers for each constraint. ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.000s\n\nOK"
+    },
+    "canonical_check": {
+      "passed": true,
+      "eligible_ids": [
+        "fixture-a"
+      ],
+      "excluded_ids": [
+        "fixture-b"
+      ],
+      "fixture_b_reasons": [
+        "RAM requirement (8.0 GB) exceeds budget (6.0 GB)"
+      ],
+      "sub_checks": {
+        "eligible_correct": true,
+        "excluded_correct": true,
+        "exclusion_reason_correct": true
+      },
+      "ram_budget_gb": 6.0,
+      "requested_context": 1024
+    },
+    "regression_check": {
+      "passed": true,
+      "detail": "assert_regression raised no error"
+    },
+    "fault_detection": {
+      "passed": true,
+      "detail": "assert_regression correctly raised AssertionError on tampered input"
+    }
+  },
+  "timestamp": "2026-11-30T17:55:56Z"
+}
