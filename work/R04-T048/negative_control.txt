@@ -1,0 +1,46 @@
+Negative control mutation: bypassed architecture mismatch rejection in `check_platform_manifest`.
+Exit code: 1
+
+
+test_boundary_unsupported_os_and_blank_field (test_example.QualcommQNNPlatformCheckTests.test_boundary_unsupported_os_and_blank_field) ... ok
+test_changed_architecture_fails_with_mismatched_field (test_example.QualcommQNNPlatformCheckTests.test_changed_architecture_fails_with_mismatched_field) ... FAIL
+test_cli_fresh_process_assess_and_fixture_exit_codes (test_example.QualcommQNNPlatformCheckTests.test_cli_fresh_process_assess_and_fixture_exit_codes) ... FAIL
+test_matching_fixture_passes_independently_of_host_hardware (test_example.QualcommQNNPlatformCheckTests.test_matching_fixture_passes_independently_of_host_hardware) ... ok
+test_missing_capability_is_reported_rather_than_guessed (test_example.QualcommQNNPlatformCheckTests.test_missing_capability_is_reported_rather_than_guessed) ... ok
+test_requirements_read_directly_from_lesson_markdown (test_example.QualcommQNNPlatformCheckTests.test_requirements_read_directly_from_lesson_markdown) ... ok
+test_three_applied_questions_with_rationales_and_executable_checks (test_example.QualcommQNNPlatformCheckTests.test_three_applied_questions_with_rationales_and_executable_checks) ... FAIL
+
+======================================================================
+FAIL: test_changed_architecture_fails_with_mismatched_field (test_example.QualcommQNNPlatformCheckTests.test_changed_architecture_fails_with_mismatched_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpdap_wwod/neg_lab/test_example.py", line 71, in test_changed_architecture_fails_with_mismatched_field
+    self.assertEqual(result["status"], "fail")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pass' != 'fail'
+- pass
++ fail
+
+
+======================================================================
+FAIL: test_cli_fresh_process_assess_and_fixture_exit_codes (test_example.QualcommQNNPlatformCheckTests.test_cli_fresh_process_assess_and_fixture_exit_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpdap_wwod/neg_lab/test_example.py", line 130, in test_cli_fresh_process_assess_and_fixture_exit_codes
+    self.assertEqual(assess.returncode, 0, msg=assess.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : 
+
+======================================================================
+FAIL: test_three_applied_questions_with_rationales_and_executable_checks (test_example.QualcommQNNPlatformCheckTests.test_three_applied_questions_with_rationales_and_executable_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/sv/gpvbrrb57jl7hmnzdsms5m5c0000gn/T/tmpdap_wwod/neg_lab/test_example.py", line 107, in test_three_applied_questions_with_rationales_and_executable_checks
+    self.assertTrue(assessment["all_checks_passed"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.025s
+
+FAILED (failures=3)

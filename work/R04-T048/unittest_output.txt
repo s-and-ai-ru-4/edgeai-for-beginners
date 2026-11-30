@@ -1,0 +1,12 @@
+test_boundary_unsupported_os_and_blank_field (test_example.QualcommQNNPlatformCheckTests.test_boundary_unsupported_os_and_blank_field) ... ok
+test_changed_architecture_fails_with_mismatched_field (test_example.QualcommQNNPlatformCheckTests.test_changed_architecture_fails_with_mismatched_field) ... ok
+test_cli_fresh_process_assess_and_fixture_exit_codes (test_example.QualcommQNNPlatformCheckTests.test_cli_fresh_process_assess_and_fixture_exit_codes) ... ok
+test_matching_fixture_passes_independently_of_host_hardware (test_example.QualcommQNNPlatformCheckTests.test_matching_fixture_passes_independently_of_host_hardware) ... ok
+test_missing_capability_is_reported_rather_than_guessed (test_example.QualcommQNNPlatformCheckTests.test_missing_capability_is_reported_rather_than_guessed) ... ok
+test_requirements_read_directly_from_lesson_markdown (test_example.QualcommQNNPlatformCheckTests.test_requirements_read_directly_from_lesson_markdown) ... ok
+test_three_applied_questions_with_rationales_and_executable_checks (test_example.QualcommQNNPlatformCheckTests.test_three_applied_questions_with_rationales_and_executable_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.047s
+
+OK

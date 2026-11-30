@@ -1,0 +1,485 @@
+{
+  "all_matched": true,
+  "results": [
+    {
+      "name": "normal_pass_linux_x86_64_htp",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "match": true,
+      "actual_output": {
+        "case_id": "valid_qnn_linux",
+        "status": "pass",
+        "compatible": true,
+        "hardware_independent": true,
+        "guessed_missing_capabilities": false,
+        "error_code": null,
+        "mismatched_fields": [],
+        "missing_fields": [],
+        "diagnostics": [],
+        "lesson_requirement_record": {
+          "lesson_file": "Module04/07.QualcommQNN.md",
+          "recorded_requirements": [
+            {
+              "field": "sdk",
+              "line": 43,
+              "text": "- Qualcomm QNN SDK (requires registration with Qualcomm)"
+            },
+            {
+              "field": "hardware_or_sim",
+              "line": 45,
+              "text": "- Compatible Qualcomm hardware or simulator"
+            },
+            {
+              "field": "mobile_ndk",
+              "line": 46,
+              "text": "- Android NDK (for mobile deployment)"
+            },
+            {
+              "field": "os",
+              "line": 47,
+              "text": "- Linux or Windows development environment"
+            },
+            {
+              "field": "arch_host_target",
+              "line": 163,
+              "text": "-t x86_64-linux-clang \\"
+            },
+            {
+              "field": "arch_mobile_target",
+              "line": 234,
+              "text": "-t aarch64-android \\"
+            },
+            {
+              "field": "backends",
+              "line": 237,
+              "text": "--target_backends htp,gpu,cpu"
+            }
+          ],
+          "explicit_unknowns": [
+            "Specific Linux distribution, kernel version, and Windows build number are not stated in Prerequisites.",
+            "Exact QNN SDK version and Qualcomm Snapdragon SoC model are not specified.",
+            "Whether execution targets physical Qualcomm hardware or the QNN simulator is left open."
+          ]
+        }
+      }
+    },
+    {
+      "name": "boundary_windows_aarch64_cpu",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "match": true,
+      "actual_output": {
+        "case_id": "valid_qnn_windows_arm64",
+        "status": "pass",
+        "compatible": true,
+        "hardware_independent": true,
+        "guessed_missing_capabilities": false,
+        "error_code": null,
+        "mismatched_fields": [],
+        "missing_fields": [],
+        "diagnostics": [],
+        "lesson_requirement_record": {
+          "lesson_file": "Module04/07.QualcommQNN.md",
+          "recorded_requirements": [
+            {
+              "field": "sdk",
+              "line": 43,
+              "text": "- Qualcomm QNN SDK (requires registration with Qualcomm)"
+            },
+            {
+              "field": "hardware_or_sim",
+              "line": 45,
+              "text": "- Compatible Qualcomm hardware or simulator"
+            },
+            {
+              "field": "mobile_ndk",
+              "line": 46,
+              "text": "- Android NDK (for mobile deployment)"
+            },
+            {
+              "field": "os",
+              "line": 47,
+              "text": "- Linux or Windows development environment"
+            },
+            {
+              "field": "arch_host_target",
+              "line": 163,
+              "text": "-t x86_64-linux-clang \\"
+            },
+            {
+              "field": "arch_mobile_target",
+              "line": 234,
+              "text": "-t aarch64-android \\"
+            },
+            {
+              "field": "backends",
+              "line": 237,
+              "text": "--target_backends htp,gpu,cpu"
+            }
+          ],
+          "explicit_unknowns": [
+            "Specific Linux distribution, kernel version, and Windows build number are not stated in Prerequisites.",
+            "Exact QNN SDK version and Qualcomm Snapdragon SoC model are not specified.",
+            "Whether execution targets physical Qualcomm hardware or the QNN simulator is left open."
+          ]
+        }
+      }
+    },
+    {
+      "name": "failure_changed_arch_armv7l",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "case_id": "unsupported_armv7l",
+        "status": "fail",
+        "compatible": false,
+        "hardware_independent": true,
+        "guessed_missing_capabilities": false,
+        "error_code": "PLATFORM_MISMATCH",
+        "mismatched_fields": [
+          "architecture"
+        ],
+        "missing_fields": [],
+        "diagnostics": [
+          {
+            "field": "architecture",
+            "issue": "mismatch",
+            "detail": "Unsupported target architecture (lesson targets x86_64 or aarch64). Expected one of ['x86_64', 'aarch64'], got 'armv7l'."
+          }
+        ],
+        "lesson_requirement_record": {
+          "lesson_file": "Module04/07.QualcommQNN.md",
+          "recorded_requirements": [
+            {
+              "field": "sdk",
+              "line": 43,
+              "text": "- Qualcomm QNN SDK (requires registration with Qualcomm)"
+            },
+            {
+              "field": "hardware_or_sim",
+              "line": 45,
+              "text": "- Compatible Qualcomm hardware or simulator"
+            },
+            {
+              "field": "mobile_ndk",
+              "line": 46,
+              "text": "- Android NDK (for mobile deployment)"
+            },
+            {
+              "field": "os",
+              "line": 47,
+              "text": "- Linux or Windows development environment"
+            },
+            {
+              "field": "arch_host_target",
+              "line": 163,
+              "text": "-t x86_64-linux-clang \\"
+            },
+            {
+              "field": "arch_mobile_target",
+              "line": 234,
+              "text": "-t aarch64-android \\"
+            },
+            {
+              "field": "backends",
+              "line": 237,
+              "text": "--target_backends htp,gpu,cpu"
+            }
+          ],
+          "explicit_unknowns": [
+            "Specific Linux distribution, kernel version, and Windows build number are not stated in Prerequisites.",
+            "Exact QNN SDK version and Qualcomm Snapdragon SoC model are not specified.",
+            "Whether execution targets physical Qualcomm hardware or the QNN simulator is left open."
+          ]
+        }
+      }
+    },
+    {
+      "name": "failure_missing_backend",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "case_id": "missing_backend",
+        "status": "fail",
+        "compatible": false,
+        "hardware_independent": true,
+        "guessed_missing_capabilities": false,
+        "error_code": "MISSING_CAPABILITY",
+        "mismatched_fields": [],
+        "missing_fields": [
+          "backend"
+        ],
+        "diagnostics": [
+          {
+            "field": "backend",
+            "issue": "missing_capability",
+            "detail": "Required capability 'backend' is missing or empty; reported explicitly rather than guessed."
+          }
+        ],
+        "lesson_requirement_record": {
+          "lesson_file": "Module04/07.QualcommQNN.md",
+          "recorded_requirements": [
+            {
+              "field": "sdk",
+              "line": 43,
+              "text": "- Qualcomm QNN SDK (requires registration with Qualcomm)"
+            },
+            {
+              "field": "hardware_or_sim",
+              "line": 45,
+              "text": "- Compatible Qualcomm hardware or simulator"
+            },
+            {
+              "field": "mobile_ndk",
+              "line": 46,
+              "text": "- Android NDK (for mobile deployment)"
+            },
+            {
+              "field": "os",
+              "line": 47,
+              "text": "- Linux or Windows development environment"
+            },
+            {
+              "field": "arch_host_target",
+              "line": 163,
+              "text": "-t x86_64-linux-clang \\"
+            },
+            {
+              "field": "arch_mobile_target",
+              "line": 234,
+              "text": "-t aarch64-android \\"
+            },
+            {
+              "field": "backends",
+              "line": 237,
+              "text": "--target_backends htp,gpu,cpu"
+            }
+          ],
+          "explicit_unknowns": [
+            "Specific Linux distribution, kernel version, and Windows build number are not stated in Prerequisites.",
+            "Exact QNN SDK version and Qualcomm Snapdragon SoC model are not specified.",
+            "Whether execution targets physical Qualcomm hardware or the QNN simulator is left open."
+          ]
+        }
+      }
+    },
+    {
+      "name": "failure_unsupported_os_macos",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "case_id": "unsupported_macos",
+        "status": "fail",
+        "compatible": false,
+        "hardware_independent": true,
+        "guessed_missing_capabilities": false,
+        "error_code": "PLATFORM_MISMATCH",
+        "mismatched_fields": [
+          "os"
+        ],
+        "missing_fields": [],
+        "diagnostics": [
+          {
+            "field": "os",
+            "issue": "mismatch",
+            "detail": "Unsupported development OS (lesson specifies Linux or Windows). Expected one of ['linux', 'windows'], got 'macOS'."
+          }
+        ],
+        "lesson_requirement_record": {
+          "lesson_file": "Module04/07.QualcommQNN.md",
+          "recorded_requirements": [
+            {
+              "field": "sdk",
+              "line": 43,
+              "text": "- Qualcomm QNN SDK (requires registration with Qualcomm)"
+            },
+            {
+              "field": "hardware_or_sim",
+              "line": 45,
+              "text": "- Compatible Qualcomm hardware or simulator"
+            },
+            {
+              "field": "mobile_ndk",
+              "line": 46,
+              "text": "- Android NDK (for mobile deployment)"
+            },
+            {
+              "field": "os",
+              "line": 47,
+              "text": "- Linux or Windows development environment"
+            },
+            {
+              "field": "arch_host_target",
+              "line": 163,
+              "text": "-t x86_64-linux-clang \\"
+            },
+            {
+              "field": "arch_mobile_target",
+              "line": 234,
+              "text": "-t aarch64-android \\"
+            },
+            {
+              "field": "backends",
+              "line": 237,
+              "text": "--target_backends htp,gpu,cpu"
+            }
+          ],
+          "explicit_unknowns": [
+            "Specific Linux distribution, kernel version, and Windows build number are not stated in Prerequisites.",
+            "Exact QNN SDK version and Qualcomm Snapdragon SoC model are not specified.",
+            "Whether execution targets physical Qualcomm hardware or the QNN simulator is left open."
+          ]
+        }
+      }
+    },
+    {
+      "name": "scenario_assessment_three_questions",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "match": true,
+      "actual_output": {
+        "hardware_independent": true,
+        "lesson_file": "Module04/07.QualcommQNN.md",
+        "recorded_requirements": [
+          {
+            "field": "sdk",
+            "line": 43,
+            "text": "- Qualcomm QNN SDK (requires registration with Qualcomm)"
+          },
+          {
+            "field": "hardware_or_sim",
+            "line": 45,
+            "text": "- Compatible Qualcomm hardware or simulator"
+          },
+          {
+            "field": "mobile_ndk",
+            "line": 46,
+            "text": "- Android NDK (for mobile deployment)"
+          },
+          {
+            "field": "os",
+            "line": 47,
+            "text": "- Linux or Windows development environment"
+          },
+          {
+            "field": "arch_host_target",
+            "line": 163,
+            "text": "-t x86_64-linux-clang \\"
+          },
+          {
+            "field": "arch_mobile_target",
+            "line": 234,
+            "text": "-t aarch64-android \\"
+          },
+          {
+            "field": "backends",
+            "line": 237,
+            "text": "--target_backends htp,gpu,cpu"
+          }
+        ],
+        "explicit_unknowns": [
+          "Specific Linux distribution, kernel version, and Windows build number are not stated in Prerequisites.",
+          "Exact QNN SDK version and Qualcomm Snapdragon SoC model are not specified.",
+          "Whether execution targets physical Qualcomm hardware or the QNN simulator is left open."
+        ],
+        "all_checks_passed": true,
+        "questions": [
+          {
+            "id": "Q1",
+            "category": "predict_output",
+            "question": "Predict the preflight status, mismatched_fields, and missing_fields for manifest {os='linux', architecture='x86_64', backend='htp'}.",
+            "answer": {
+              "status": "pass",
+              "compatible": true,
+              "mismatched_fields": [],
+              "missing_fields": [],
+              "error_code": null
+            },
+            "rationale": "Module04/07.QualcommQNN.md documents Linux/Windows as supported development OSes (line 46), x86_64 via '-t x86_64-linux-clang' (line 162), and 'htp' via '--target_backends htp,gpu,cpu' (line 236). All three fields match, so the check passes.",
+            "input_fixture": {
+              "case_id": "q1_predict_valid_linux_x86_64_htp",
+              "os": "linux",
+              "architecture": "x86_64",
+              "backend": "htp"
+            },
+            "check_passed": true,
+            "observed": {
+              "status": "pass",
+              "compatible": true,
+              "mismatched_fields": [],
+              "missing_fields": [],
+              "error_code": null
+            }
+          },
+          {
+            "id": "Q2",
+            "category": "diagnose_failure",
+            "question": "Diagnose the failure for manifest {os='linux', architecture='armv7l', backend='htp'} and identify which field fails.",
+            "answer": {
+              "status": "fail",
+              "compatible": false,
+              "error_code": "PLATFORM_MISMATCH",
+              "mismatched_fields": [
+                "architecture"
+              ],
+              "missing_fields": []
+            },
+            "rationale": "Linux and the HTP backend match the lesson, but 'armv7l' (32-bit ARM) is not one of the lesson-documented targets ('x86_64' or 'aarch64'). The checker fails with PLATFORM_MISMATCH and isolates ['architecture'] in mismatched_fields.",
+            "input_fixture": {
+              "case_id": "q2_diagnose_changed_arch_armv7l",
+              "os": "linux",
+              "architecture": "armv7l",
+              "backend": "htp"
+            },
+            "check_passed": true,
+            "observed": {
+              "status": "fail",
+              "compatible": false,
+              "error_code": "PLATFORM_MISMATCH",
+              "mismatched_fields": [
+                "architecture"
+              ],
+              "missing_fields": []
+            }
+          },
+          {
+            "id": "Q3",
+            "category": "choose_boundary_policy",
+            "question": "When {os='linux', architecture='x86_64'} omits 'backend', should the checker (A) guess 'cpu' as a silent fallback or (B) fail-closed and report missing 'backend'?",
+            "answer": {
+              "chosen_policy": "B_fail_closed_report_missing",
+              "status": "fail",
+              "compatible": false,
+              "error_code": "MISSING_CAPABILITY",
+              "missing_fields": [
+                "backend"
+              ],
+              "mismatched_fields": [],
+              "guessed_missing_capabilities": false
+            },
+            "rationale": "Policy B is required: Module04/07.QualcommQNN.md assigns distinct precision modes, operator sets, and runtime shared libraries (libQnnHtp.so vs libQnnGpu.so) to each backend, so guessing 'cpu' could mask incompatible precision/runtime assumptions.",
+            "input_fixture": {
+              "case_id": "q3_policy_missing_backend",
+              "os": "linux",
+              "architecture": "x86_64"
+            },
+            "check_passed": true,
+            "observed": {
+              "status": "fail",
+              "compatible": false,
+              "error_code": "MISSING_CAPABILITY",
+              "missing_fields": [
+                "backend"
+              ],
+              "mismatched_fields": [],
+              "guessed_missing_capabilities": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

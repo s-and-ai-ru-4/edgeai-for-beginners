@@ -1,0 +1,31 @@
+{
+  "normal_pass_linux_x86_64_htp": {
+    "case_id": "valid_qnn_linux",
+    "os": "linux",
+    "architecture": "x86_64",
+    "backend": "htp"
+  },
+  "boundary_windows_aarch64_cpu": {
+    "case_id": "valid_qnn_windows_arm64",
+    "os": "Windows",
+    "architecture": "aarch64",
+    "backend": "cpu"
+  },
+  "failure_changed_arch_armv7l": {
+    "case_id": "unsupported_armv7l",
+    "os": "linux",
+    "architecture": "armv7l",
+    "backend": "htp"
+  },
+  "failure_missing_backend": {
+    "case_id": "missing_backend",
+    "os": "linux",
+    "architecture": "x86_64"
+  },
+  "failure_unsupported_os_macos": {
+    "case_id": "unsupported_macos",
+    "os": "macOS",
+    "architecture": "aarch64",
+    "backend": "cpu"
+  }
+}
