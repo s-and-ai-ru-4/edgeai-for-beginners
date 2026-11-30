@@ -1,0 +1,12 @@
+test_boundary_min_os_version_and_below_min (test_example.AppleMLXPlatformCheckTests.test_boundary_min_os_version_and_below_min) ... ok
+test_changed_architecture_fails_with_mismatched_field (test_example.AppleMLXPlatformCheckTests.test_changed_architecture_fails_with_mismatched_field) ... ok
+test_cli_fresh_process_pass_fail_and_sequence (test_example.AppleMLXPlatformCheckTests.test_cli_fresh_process_pass_fail_and_sequence) ... ok
+test_documented_failure_then_recovery_sequence (test_example.AppleMLXPlatformCheckTests.test_documented_failure_then_recovery_sequence) ... ok
+test_matching_fixture_passes_independently_of_host_hardware (test_example.AppleMLXPlatformCheckTests.test_matching_fixture_passes_independently_of_host_hardware) ... ok
+test_missing_capability_reported_rather_than_guessed (test_example.AppleMLXPlatformCheckTests.test_missing_capability_reported_rather_than_guessed) ... ok
+test_requirements_read_directly_from_lesson_markdown (test_example.AppleMLXPlatformCheckTests.test_requirements_read_directly_from_lesson_markdown) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.048s
+
+OK
