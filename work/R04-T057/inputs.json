@@ -1,0 +1,47 @@
+[
+  {
+    "scenario": "check_default_admits_only_a",
+    "command": [
+      "python3",
+      "Module02/applied-labs/r04-t057/example.py",
+      "--ram-budget",
+      "6.0",
+      "--context",
+      "1024"
+    ]
+  },
+  {
+    "scenario": "check_context_rejection_boundary",
+    "command": [
+      "python3",
+      "Module02/applied-labs/r04-t057/example.py",
+      "--ram-budget",
+      "6.0",
+      "--context",
+      "3000"
+    ]
+  },
+  {
+    "scenario": "check_expanded_budget_admits_both",
+    "command": [
+      "python3",
+      "Module02/applied-labs/r04-t057/example.py",
+      "--ram-budget",
+      "16.0",
+      "--context",
+      "2048"
+    ]
+  },
+  {
+    "scenario": "check_explain_flag",
+    "command": [
+      "python3",
+      "Module02/applied-labs/r04-t057/example.py",
+      "--ram-budget",
+      "6.0",
+      "--context",
+      "1024",
+      "--explain"
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "check_default_admits_only_a",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "matched": true
+  },
+  {
+    "scenario": "check_context_rejection_boundary",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "matched": true
+  },
+  {
+    "scenario": "check_expanded_budget_admits_both",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "matched": true
+  },
+  {
+    "scenario": "check_explain_flag",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "matched": true
+  }
+]

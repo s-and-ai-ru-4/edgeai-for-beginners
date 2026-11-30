@@ -1,0 +1,22 @@
+Negative Control Command: python3 -m unittest /Users/bnnst/edgeai-for-beginners/Module02/applied-labs/r04-t057/tmpxc_g_tqy.py
+Exit code: 1 (Expected non-zero exit on assertion failure)
+Output:
+E
+======================================================================
+ERROR: tmpxc_g_tqy (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: tmpxc_g_tqy
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+  File "/Users/bnnst/edgeai-for-beginners/Module02/applied-labs/r04-t057/tmpxc_g_tqy.py", line 9, in <module>
+    from example import DEFAULT_SYNTHETIC_MANIFEST, select_models
+ModuleNotFoundError: No module named 'example'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+

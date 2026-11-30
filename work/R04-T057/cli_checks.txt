@@ -1,0 +1,227 @@
+$ python3 Module02/applied-labs/r04-t057/example.py --ram-budget 6.0 --context 1024
+Exit: 0
+STDOUT:
+{
+  "ram_budget_gb": 6.0,
+  "requested_context": 1024,
+  "total_evaluated": 2,
+  "admitted_count": 1,
+  "excluded_count": 1,
+  "admitted_models": [
+    {
+      "name": "Fixture-A",
+      "description": "Synthetic small Gemma-style teaching fixture",
+      "required_ram_gb": 4,
+      "max_context_window": 2048
+    }
+  ],
+  "excluded_models": [
+    {
+      "name": "Fixture-B",
+      "reasons": [
+        "Required RAM (8 GB) exceeds budget (6.0 GB)"
+      ],
+      "model": {
+        "name": "Fixture-B",
+        "description": "Synthetic medium Gemma-style teaching fixture",
+        "required_ram_gb": 8,
+        "max_context_window": 4096
+      }
+    }
+  ],
+  "evaluations": [
+    {
+      "name": "Fixture-A",
+      "status": "admitted",
+      "required_ram_gb": 4,
+      "max_context_window": 2048,
+      "exclusion_reasons": []
+    },
+    {
+      "name": "Fixture-B",
+      "status": "excluded",
+      "required_ram_gb": 8,
+      "max_context_window": 4096,
+      "exclusion_reasons": [
+        "Required RAM (8 GB) exceeds budget (6.0 GB)"
+      ]
+    }
+  ],
+  "worked_explanation": "Input constraints: RAM budget = 6.0 GB, requested context = 1024.\nEvaluating 2 synthetic model candidate(s):\n- Fixture-A: Admitted (RAM 4GB <= 6.0GB, context 2048 >= 1024).\n- Fixture-B: Excluded. Reason: Required RAM (8 GB) exceeds budget (6.0 GB).\nOutcome: 1 admitted (['Fixture-A']), 1 excluded."
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module02/applied-labs/r04-t057/example.py --ram-budget 6.0 --context 3000
+Exit: 0
+STDOUT:
+{
+  "ram_budget_gb": 6.0,
+  "requested_context": 3000,
+  "total_evaluated": 2,
+  "admitted_count": 0,
+  "excluded_count": 2,
+  "admitted_models": [],
+  "excluded_models": [
+    {
+      "name": "Fixture-A",
+      "reasons": [
+        "Max context window (2048) is smaller than requested context (3000)"
+      ],
+      "model": {
+        "name": "Fixture-A",
+        "description": "Synthetic small Gemma-style teaching fixture",
+        "required_ram_gb": 4,
+        "max_context_window": 2048
+      }
+    },
+    {
+      "name": "Fixture-B",
+      "reasons": [
+        "Required RAM (8 GB) exceeds budget (6.0 GB)"
+      ],
+      "model": {
+        "name": "Fixture-B",
+        "description": "Synthetic medium Gemma-style teaching fixture",
+        "required_ram_gb": 8,
+        "max_context_window": 4096
+      }
+    }
+  ],
+  "evaluations": [
+    {
+      "name": "Fixture-A",
+      "status": "excluded",
+      "required_ram_gb": 4,
+      "max_context_window": 2048,
+      "exclusion_reasons": [
+        "Max context window (2048) is smaller than requested context (3000)"
+      ]
+    },
+    {
+      "name": "Fixture-B",
+      "status": "excluded",
+      "required_ram_gb": 8,
+      "max_context_window": 4096,
+      "exclusion_reasons": [
+        "Required RAM (8 GB) exceeds budget (6.0 GB)"
+      ]
+    }
+  ],
+  "worked_explanation": "Input constraints: RAM budget = 6.0 GB, requested context = 3000.\nEvaluating 2 synthetic model candidate(s):\n- Fixture-A: Excluded. Reason: Max context window (2048) is smaller than requested context (3000).\n- Fixture-B: Excluded. Reason: Required RAM (8 GB) exceeds budget (6.0 GB).\nOutcome: 0 admitted ([]), 2 excluded."
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module02/applied-labs/r04-t057/example.py --ram-budget 16.0 --context 2048
+Exit: 0
+STDOUT:
+{
+  "ram_budget_gb": 16.0,
+  "requested_context": 2048,
+  "total_evaluated": 2,
+  "admitted_count": 2,
+  "excluded_count": 0,
+  "admitted_models": [
+    {
+      "name": "Fixture-A",
+      "description": "Synthetic small Gemma-style teaching fixture",
+      "required_ram_gb": 4,
+      "max_context_window": 2048
+    },
+    {
+      "name": "Fixture-B",
+      "description": "Synthetic medium Gemma-style teaching fixture",
+      "required_ram_gb": 8,
+      "max_context_window": 4096
+    }
+  ],
+  "excluded_models": [],
+  "evaluations": [
+    {
+      "name": "Fixture-A",
+      "status": "admitted",
+      "required_ram_gb": 4,
+      "max_context_window": 2048,
+      "exclusion_reasons": []
+    },
+    {
+      "name": "Fixture-B",
+      "status": "admitted",
+      "required_ram_gb": 8,
+      "max_context_window": 4096,
+      "exclusion_reasons": []
+    }
+  ],
+  "worked_explanation": "Input constraints: RAM budget = 16.0 GB, requested context = 2048.\nEvaluating 2 synthetic model candidate(s):\n- Fixture-A: Admitted (RAM 4GB <= 16.0GB, context 2048 >= 2048).\n- Fixture-B: Admitted (RAM 8GB <= 16.0GB, context 4096 >= 2048).\nOutcome: 2 admitted (['Fixture-A', 'Fixture-B']), 0 excluded."
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module02/applied-labs/r04-t057/example.py --ram-budget 6.0 --context 1024 --explain
+Exit: 0
+STDOUT:
+Input constraints: RAM budget = 6.0 GB, requested context = 1024.
+Evaluating 2 synthetic model candidate(s):
+- Fixture-A: Admitted (RAM 4GB <= 6.0GB, context 2048 >= 1024).
+- Fixture-B: Excluded. Reason: Required RAM (8 GB) exceeds budget (6.0 GB).
+Outcome: 1 admitted (['Fixture-A']), 1 excluded.
+--------------------------------------------------
+{
+  "ram_budget_gb": 6.0,
+  "requested_context": 1024,
+  "total_evaluated": 2,
+  "admitted_count": 1,
+  "excluded_count": 1,
+  "admitted_models": [
+    {
+      "name": "Fixture-A",
+      "description": "Synthetic small Gemma-style teaching fixture",
+      "required_ram_gb": 4,
+      "max_context_window": 2048
+    }
+  ],
+  "excluded_models": [
+    {
+      "name": "Fixture-B",
+      "reasons": [
+        "Required RAM (8 GB) exceeds budget (6.0 GB)"
+      ],
+      "model": {
+        "name": "Fixture-B",
+        "description": "Synthetic medium Gemma-style teaching fixture",
+        "required_ram_gb": 8,
+        "max_context_window": 4096
+      }
+    }
+  ],
+  "evaluations": [
+    {
+      "name": "Fixture-A",
+      "status": "admitted",
+      "required_ram_gb": 4,
+      "max_context_window": 2048,
+      "exclusion_reasons": []
+    },
+    {
+      "name": "Fixture-B",
+      "status": "excluded",
+      "required_ram_gb": 8,
+      "max_context_window": 4096,
+      "exclusion_reasons": [
+        "Required RAM (8 GB) exceeds budget (6.0 GB)"
+      ]
+    }
+  ],
+  "worked_explanation": "Input constraints: RAM budget = 6.0 GB, requested context = 1024.\nEvaluating 2 synthetic model candidate(s):\n- Fixture-A: Admitted (RAM 4GB <= 6.0GB, context 2048 >= 1024).\n- Fixture-B: Excluded. Reason: Required RAM (8 GB) exceeds budget (6.0 GB).\nOutcome: 1 admitted (['Fixture-A']), 1 excluded."
+}
+
+STDERR:
+
+------------------------------------------------------------

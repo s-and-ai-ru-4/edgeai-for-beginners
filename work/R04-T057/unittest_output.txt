@@ -1,0 +1,17 @@
+test_cli_execution_fresh_process (test_example.ModelManifestSelectionTests)
+Fresh-process CLI check ensures clean exit 0 and valid JSON. ... ok
+test_context_rejection_boundary (test_example.ModelManifestSelectionTests)
+When requested context is 3000, Fixture A is excluded on context, Fixture B on RAM. ... ok
+test_default_manifest_budget6_context1024_admits_only_a (test_example.ModelManifestSelectionTests)
+Verifies the core contract: budget RAM 6 and context 1024 admits only Fixture A. ... ok
+test_expanded_budget_admits_both (test_example.ModelManifestSelectionTests)
+When budget is 16 GB and context 2048, both fixtures are admitted. ... ok
+test_negative_or_zero_budget_rejected (test_example.ModelManifestSelectionTests)
+Negative RAM budget or context must raise ValueError. ... ok
+test_regression_exact_output_structure (test_example.ModelManifestSelectionTests)
+Regression test verifying stable keys and worked explanation presence. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.025s
+
+OK
