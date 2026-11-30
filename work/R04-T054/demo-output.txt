@@ -1,0 +1,10 @@
+Selecting with ram_budget_gb=6.0, requested_context=1024
+
+Eligible:
+  Fixture A: 4.0GB RAM, context 2048
+
+Excluded:
+  Fixture B: requires 8.0GB RAM, budget is 6.0GB
+
+Failure case: a nonpositive RAM budget is rejected
+  select_eligible_models(provider, 0.0, 1024) raised ValueError: ram_budget_gb must be a positive number

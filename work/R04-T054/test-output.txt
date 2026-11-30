@@ -1,0 +1,20 @@
+test_context_requirement_equal_to_max_is_admitted (test_example.BoundaryScenarioTests) ... ok
+test_empty_manifest_admits_nothing (test_example.BoundaryScenarioTests) ... ok
+test_one_gb_short_of_budget_excludes_fixture_b (test_example.BoundaryScenarioTests) ... ok
+test_ram_requirement_equal_to_budget_is_admitted (test_example.BoundaryScenarioTests) ... ok
+test_failing_manifest_provider_propagates (test_example.FailureScenarioTests)
+A provider behind the interface can fail; callers must see it. ... ok
+test_negative_ram_budget_is_rejected (test_example.FailureScenarioTests) ... ok
+test_zero_ram_budget_is_rejected (test_example.FailureScenarioTests) ... ok
+test_zero_requested_context_is_rejected (test_example.FailureScenarioTests) ... ok
+test_a_second_independent_adapter_also_works (test_example.InterfaceSubstitutionTests) ... ok
+test_a_wrong_eligible_list_would_fail (test_example.NormalScenarioTests)
+Demonstrates assertion sensitivity (not a real bug). ... ok
+test_excluded_entry_reports_why_it_failed (test_example.NormalScenarioTests) ... ok
+test_only_fixture_a_is_admitted (test_example.NormalScenarioTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.000s
+
+OK
+exit code: 0
