@@ -1,0 +1,11 @@
+test_changed_architecture_fails_with_mismatched_field (test_example.PhiSilicaPlatformCheckTests.test_changed_architecture_fails_with_mismatched_field) ... ok
+test_cli_fresh_process_experiment_and_fixture_exit_codes (test_example.PhiSilicaPlatformCheckTests.test_cli_fresh_process_experiment_and_fixture_exit_codes) ... ok
+test_matching_fixture_passes_independently_of_host_hardware (test_example.PhiSilicaPlatformCheckTests.test_matching_fixture_passes_independently_of_host_hardware) ... ok
+test_missing_capability_reported_rather_than_guessed (test_example.PhiSilicaPlatformCheckTests.test_missing_capability_reported_rather_than_guessed) ... ok
+test_requirements_read_directly_from_lesson_markdown (test_example.PhiSilicaPlatformCheckTests.test_requirements_read_directly_from_lesson_markdown) ... ok
+test_three_controlled_configurations_tradeoff_experiment (test_example.PhiSilicaPlatformCheckTests.test_three_controlled_configurations_tradeoff_experiment) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.050s
+
+OK

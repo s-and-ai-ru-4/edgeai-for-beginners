@@ -1,0 +1,814 @@
+{
+  "all_matched": true,
+  "results": [
+    {
+      "name": "normal_pass_copilot_plus",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "match": true,
+      "actual_output": {
+        "case_id": "valid_copilot_plus",
+        "status": "pass",
+        "compatible": true,
+        "hardware_independent": true,
+        "guessed_missing_capabilities": false,
+        "normalize_aliases": true,
+        "audit_explicit_unknowns": true,
+        "checks_executed": 7,
+        "error_code": null,
+        "mismatched_fields": [],
+        "missing_fields": [],
+        "reported_unknowns": [
+          "cpu_isa",
+          "os_build",
+          "npu_tops",
+          "ram_gb"
+        ],
+        "diagnostics": [],
+        "lesson_requirement_record": {
+          "lesson_file": "Module02/06.phisilica.md",
+          "recorded_requirements": [
+            {
+              "field": "os_and_npu_intro",
+              "line": 35,
+              "text": "Windows 11 Copilot+ PCs introduce dedicated Neural Processing Units (NPUs) specifically designed for AI workloads. These specialized hardware components offer significant efficiency advantages over traditional CPUs and GPUs for machine learning tasks, enabling powerful on-device AI capabilities with minimal power consumption."
+            },
+            {
+              "field": "architecture",
+              "line": 51,
+              "text": "- **NPU-First Architecture**: Designed specifically for optimal performance on the NPUs in Windows 11 Copilot+ PCs."
+            },
+            {
+              "field": "os",
+              "line": 54,
+              "text": "- **Windows 11 Integration**: Optimized for seamless integration with the Windows 11 operating system."
+            },
+            {
+              "field": "backend_directml",
+              "line": 78,
+              "text": "- **DirectML Acceleration**: Utilizes DirectML for optimal performance across different hardware configurations"
+            },
+            {
+              "field": "backend_windows_ml",
+              "line": 79,
+              "text": "- **Windows ML Runtime**: Employs the native Windows machine learning stack for efficient execution"
+            },
+            {
+              "field": "backend_winrt",
+              "line": 80,
+              "text": "- **WinRT API Access**: Provides developer access through the Windows Runtime API"
+            },
+            {
+              "field": "hardware_requirement",
+              "line": 243,
+              "text": "Optimal performance requires a Windows Copilot+ PC with NPU hardware specifically designed for these workloads."
+            }
+          ],
+          "explicit_unknowns": [
+            "Lesson does not specify a required CPU ISA (arm64 vs x86_64) for the host processor.",
+            "Lesson does not specify a minimum Windows 11 build number.",
+            "Lesson does not specify a numeric NPU TOPS or minimum system RAM threshold."
+          ]
+        }
+      }
+    },
+    {
+      "name": "boundary_alias_passes_normalized",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "match": true,
+      "actual_output": {
+        "case_id": "alias_strict_check",
+        "status": "pass",
+        "compatible": true,
+        "hardware_independent": true,
+        "guessed_missing_capabilities": false,
+        "normalize_aliases": true,
+        "audit_explicit_unknowns": false,
+        "checks_executed": 3,
+        "error_code": null,
+        "mismatched_fields": [],
+        "missing_fields": [],
+        "reported_unknowns": [],
+        "diagnostics": [],
+        "lesson_requirement_record": {
+          "lesson_file": "Module02/06.phisilica.md",
+          "recorded_requirements": [
+            {
+              "field": "os_and_npu_intro",
+              "line": 35,
+              "text": "Windows 11 Copilot+ PCs introduce dedicated Neural Processing Units (NPUs) specifically designed for AI workloads. These specialized hardware components offer significant efficiency advantages over traditional CPUs and GPUs for machine learning tasks, enabling powerful on-device AI capabilities with minimal power consumption."
+            },
+            {
+              "field": "architecture",
+              "line": 51,
+              "text": "- **NPU-First Architecture**: Designed specifically for optimal performance on the NPUs in Windows 11 Copilot+ PCs."
+            },
+            {
+              "field": "os",
+              "line": 54,
+              "text": "- **Windows 11 Integration**: Optimized for seamless integration with the Windows 11 operating system."
+            },
+            {
+              "field": "backend_directml",
+              "line": 78,
+              "text": "- **DirectML Acceleration**: Utilizes DirectML for optimal performance across different hardware configurations"
+            },
+            {
+              "field": "backend_windows_ml",
+              "line": 79,
+              "text": "- **Windows ML Runtime**: Employs the native Windows machine learning stack for efficient execution"
+            },
+            {
+              "field": "backend_winrt",
+              "line": 80,
+              "text": "- **WinRT API Access**: Provides developer access through the Windows Runtime API"
+            },
+            {
+              "field": "hardware_requirement",
+              "line": 243,
+              "text": "Optimal performance requires a Windows Copilot+ PC with NPU hardware specifically designed for these workloads."
+            }
+          ],
+          "explicit_unknowns": [
+            "Lesson does not specify a required CPU ISA (arm64 vs x86_64) for the host processor.",
+            "Lesson does not specify a minimum Windows 11 build number.",
+            "Lesson does not specify a numeric NPU TOPS or minimum system RAM threshold."
+          ]
+        }
+      }
+    },
+    {
+      "name": "boundary_alias_rejected_strict",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "case_id": "alias_strict_check",
+        "status": "fail",
+        "compatible": false,
+        "hardware_independent": true,
+        "guessed_missing_capabilities": false,
+        "normalize_aliases": false,
+        "audit_explicit_unknowns": false,
+        "checks_executed": 3,
+        "error_code": "PLATFORM_MISMATCH",
+        "mismatched_fields": [
+          "os",
+          "architecture",
+          "backend"
+        ],
+        "missing_fields": [],
+        "reported_unknowns": [],
+        "diagnostics": [
+          {
+            "field": "os",
+            "issue": "mismatch",
+            "detail": "Unsupported OS (lesson specifies Windows 11). Expected canonical token in ['windows-11'], got 'Windows 11'."
+          },
+          {
+            "field": "architecture",
+            "issue": "mismatch",
+            "detail": "Unsupported hardware architecture (lesson specifies Copilot+ PC NPU). Expected canonical token in ['copilot-plus-npu'], got 'NPU'."
+          },
+          {
+            "field": "backend",
+            "issue": "mismatch",
+            "detail": "Unsupported runtime backend (lesson specifies Windows ML / DirectML / WinRT). Expected canonical token in ['windows-ml', 'directml', 'windows-ml-directml', 'winrt'], got 'DirectML'."
+          }
+        ],
+        "lesson_requirement_record": {
+          "lesson_file": "Module02/06.phisilica.md",
+          "recorded_requirements": [
+            {
+              "field": "os_and_npu_intro",
+              "line": 35,
+              "text": "Windows 11 Copilot+ PCs introduce dedicated Neural Processing Units (NPUs) specifically designed for AI workloads. These specialized hardware components offer significant efficiency advantages over traditional CPUs and GPUs for machine learning tasks, enabling powerful on-device AI capabilities with minimal power consumption."
+            },
+            {
+              "field": "architecture",
+              "line": 51,
+              "text": "- **NPU-First Architecture**: Designed specifically for optimal performance on the NPUs in Windows 11 Copilot+ PCs."
+            },
+            {
+              "field": "os",
+              "line": 54,
+              "text": "- **Windows 11 Integration**: Optimized for seamless integration with the Windows 11 operating system."
+            },
+            {
+              "field": "backend_directml",
+              "line": 78,
+              "text": "- **DirectML Acceleration**: Utilizes DirectML for optimal performance across different hardware configurations"
+            },
+            {
+              "field": "backend_windows_ml",
+              "line": 79,
+              "text": "- **Windows ML Runtime**: Employs the native Windows machine learning stack for efficient execution"
+            },
+            {
+              "field": "backend_winrt",
+              "line": 80,
+              "text": "- **WinRT API Access**: Provides developer access through the Windows Runtime API"
+            },
+            {
+              "field": "hardware_requirement",
+              "line": 243,
+              "text": "Optimal performance requires a Windows Copilot+ PC with NPU hardware specifically designed for these workloads."
+            }
+          ],
+          "explicit_unknowns": [
+            "Lesson does not specify a required CPU ISA (arm64 vs x86_64) for the host processor.",
+            "Lesson does not specify a minimum Windows 11 build number.",
+            "Lesson does not specify a numeric NPU TOPS or minimum system RAM threshold."
+          ]
+        }
+      }
+    },
+    {
+      "name": "failure_changed_arch_cpu_only",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "case_id": "cpu_only_arch",
+        "status": "fail",
+        "compatible": false,
+        "hardware_independent": true,
+        "guessed_missing_capabilities": false,
+        "normalize_aliases": true,
+        "audit_explicit_unknowns": false,
+        "checks_executed": 3,
+        "error_code": "PLATFORM_MISMATCH",
+        "mismatched_fields": [
+          "architecture"
+        ],
+        "missing_fields": [],
+        "reported_unknowns": [],
+        "diagnostics": [
+          {
+            "field": "architecture",
+            "issue": "mismatch",
+            "detail": "Unsupported hardware architecture (lesson specifies Copilot+ PC NPU). Expected canonical token in ['copilot-plus-npu'], got 'cpu-only'."
+          }
+        ],
+        "lesson_requirement_record": {
+          "lesson_file": "Module02/06.phisilica.md",
+          "recorded_requirements": [
+            {
+              "field": "os_and_npu_intro",
+              "line": 35,
+              "text": "Windows 11 Copilot+ PCs introduce dedicated Neural Processing Units (NPUs) specifically designed for AI workloads. These specialized hardware components offer significant efficiency advantages over traditional CPUs and GPUs for machine learning tasks, enabling powerful on-device AI capabilities with minimal power consumption."
+            },
+            {
+              "field": "architecture",
+              "line": 51,
+              "text": "- **NPU-First Architecture**: Designed specifically for optimal performance on the NPUs in Windows 11 Copilot+ PCs."
+            },
+            {
+              "field": "os",
+              "line": 54,
+              "text": "- **Windows 11 Integration**: Optimized for seamless integration with the Windows 11 operating system."
+            },
+            {
+              "field": "backend_directml",
+              "line": 78,
+              "text": "- **DirectML Acceleration**: Utilizes DirectML for optimal performance across different hardware configurations"
+            },
+            {
+              "field": "backend_windows_ml",
+              "line": 79,
+              "text": "- **Windows ML Runtime**: Employs the native Windows machine learning stack for efficient execution"
+            },
+            {
+              "field": "backend_winrt",
+              "line": 80,
+              "text": "- **WinRT API Access**: Provides developer access through the Windows Runtime API"
+            },
+            {
+              "field": "hardware_requirement",
+              "line": 243,
+              "text": "Optimal performance requires a Windows Copilot+ PC with NPU hardware specifically designed for these workloads."
+            }
+          ],
+          "explicit_unknowns": [
+            "Lesson does not specify a required CPU ISA (arm64 vs x86_64) for the host processor.",
+            "Lesson does not specify a minimum Windows 11 build number.",
+            "Lesson does not specify a numeric NPU TOPS or minimum system RAM threshold."
+          ]
+        }
+      }
+    },
+    {
+      "name": "failure_missing_backend",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "case_id": "missing_backend",
+        "status": "fail",
+        "compatible": false,
+        "hardware_independent": true,
+        "guessed_missing_capabilities": false,
+        "normalize_aliases": true,
+        "audit_explicit_unknowns": false,
+        "checks_executed": 3,
+        "error_code": "MISSING_CAPABILITY",
+        "mismatched_fields": [],
+        "missing_fields": [
+          "backend"
+        ],
+        "reported_unknowns": [],
+        "diagnostics": [
+          {
+            "field": "backend",
+            "issue": "missing_capability",
+            "detail": "Required capability 'backend' is missing or empty; reported explicitly rather than guessed."
+          }
+        ],
+        "lesson_requirement_record": {
+          "lesson_file": "Module02/06.phisilica.md",
+          "recorded_requirements": [
+            {
+              "field": "os_and_npu_intro",
+              "line": 35,
+              "text": "Windows 11 Copilot+ PCs introduce dedicated Neural Processing Units (NPUs) specifically designed for AI workloads. These specialized hardware components offer significant efficiency advantages over traditional CPUs and GPUs for machine learning tasks, enabling powerful on-device AI capabilities with minimal power consumption."
+            },
+            {
+              "field": "architecture",
+              "line": 51,
+              "text": "- **NPU-First Architecture**: Designed specifically for optimal performance on the NPUs in Windows 11 Copilot+ PCs."
+            },
+            {
+              "field": "os",
+              "line": 54,
+              "text": "- **Windows 11 Integration**: Optimized for seamless integration with the Windows 11 operating system."
+            },
+            {
+              "field": "backend_directml",
+              "line": 78,
+              "text": "- **DirectML Acceleration**: Utilizes DirectML for optimal performance across different hardware configurations"
+            },
+            {
+              "field": "backend_windows_ml",
+              "line": 79,
+              "text": "- **Windows ML Runtime**: Employs the native Windows machine learning stack for efficient execution"
+            },
+            {
+              "field": "backend_winrt",
+              "line": 80,
+              "text": "- **WinRT API Access**: Provides developer access through the Windows Runtime API"
+            },
+            {
+              "field": "hardware_requirement",
+              "line": 243,
+              "text": "Optimal performance requires a Windows Copilot+ PC with NPU hardware specifically designed for these workloads."
+            }
+          ],
+          "explicit_unknowns": [
+            "Lesson does not specify a required CPU ISA (arm64 vs x86_64) for the host processor.",
+            "Lesson does not specify a minimum Windows 11 build number.",
+            "Lesson does not specify a numeric NPU TOPS or minimum system RAM threshold."
+          ]
+        }
+      }
+    },
+    {
+      "name": "failure_unsupported_os_linux",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "match": true,
+      "actual_output": {
+        "case_id": "unsupported_linux",
+        "status": "fail",
+        "compatible": false,
+        "hardware_independent": true,
+        "guessed_missing_capabilities": false,
+        "normalize_aliases": true,
+        "audit_explicit_unknowns": false,
+        "checks_executed": 3,
+        "error_code": "PLATFORM_MISMATCH",
+        "mismatched_fields": [
+          "os"
+        ],
+        "missing_fields": [],
+        "reported_unknowns": [],
+        "diagnostics": [
+          {
+            "field": "os",
+            "issue": "mismatch",
+            "detail": "Unsupported OS (lesson specifies Windows 11). Expected canonical token in ['windows-11'], got 'linux'."
+          }
+        ],
+        "lesson_requirement_record": {
+          "lesson_file": "Module02/06.phisilica.md",
+          "recorded_requirements": [
+            {
+              "field": "os_and_npu_intro",
+              "line": 35,
+              "text": "Windows 11 Copilot+ PCs introduce dedicated Neural Processing Units (NPUs) specifically designed for AI workloads. These specialized hardware components offer significant efficiency advantages over traditional CPUs and GPUs for machine learning tasks, enabling powerful on-device AI capabilities with minimal power consumption."
+            },
+            {
+              "field": "architecture",
+              "line": 51,
+              "text": "- **NPU-First Architecture**: Designed specifically for optimal performance on the NPUs in Windows 11 Copilot+ PCs."
+            },
+            {
+              "field": "os",
+              "line": 54,
+              "text": "- **Windows 11 Integration**: Optimized for seamless integration with the Windows 11 operating system."
+            },
+            {
+              "field": "backend_directml",
+              "line": 78,
+              "text": "- **DirectML Acceleration**: Utilizes DirectML for optimal performance across different hardware configurations"
+            },
+            {
+              "field": "backend_windows_ml",
+              "line": 79,
+              "text": "- **Windows ML Runtime**: Employs the native Windows machine learning stack for efficient execution"
+            },
+            {
+              "field": "backend_winrt",
+              "line": 80,
+              "text": "- **WinRT API Access**: Provides developer access through the Windows Runtime API"
+            },
+            {
+              "field": "hardware_requirement",
+              "line": 243,
+              "text": "Optimal performance requires a Windows Copilot+ PC with NPU hardware specifically designed for these workloads."
+            }
+          ],
+          "explicit_unknowns": [
+            "Lesson does not specify a required CPU ISA (arm64 vs x86_64) for the host processor.",
+            "Lesson does not specify a minimum Windows 11 build number.",
+            "Lesson does not specify a numeric NPU TOPS or minimum system RAM threshold."
+          ]
+        }
+      }
+    },
+    {
+      "name": "evaluation_experiment_three_configs",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "match": true,
+      "actual_output": {
+        "hardware_independent": true,
+        "scope_note": "Synthetic manifest-contract benchmark only; measures preflight decision correctness, field-check work, and unknown-field disclosure, not model accuracy.",
+        "lesson_file": "Module02/06.phisilica.md",
+        "recorded_requirements": [
+          {
+            "field": "os_and_npu_intro",
+            "line": 35,
+            "text": "Windows 11 Copilot+ PCs introduce dedicated Neural Processing Units (NPUs) specifically designed for AI workloads. These specialized hardware components offer significant efficiency advantages over traditional CPUs and GPUs for machine learning tasks, enabling powerful on-device AI capabilities with minimal power consumption."
+          },
+          {
+            "field": "architecture",
+            "line": 51,
+            "text": "- **NPU-First Architecture**: Designed specifically for optimal performance on the NPUs in Windows 11 Copilot+ PCs."
+          },
+          {
+            "field": "os",
+            "line": 54,
+            "text": "- **Windows 11 Integration**: Optimized for seamless integration with the Windows 11 operating system."
+          },
+          {
+            "field": "backend_directml",
+            "line": 78,
+            "text": "- **DirectML Acceleration**: Utilizes DirectML for optimal performance across different hardware configurations"
+          },
+          {
+            "field": "backend_windows_ml",
+            "line": 79,
+            "text": "- **Windows ML Runtime**: Employs the native Windows machine learning stack for efficient execution"
+          },
+          {
+            "field": "backend_winrt",
+            "line": 80,
+            "text": "- **WinRT API Access**: Provides developer access through the Windows Runtime API"
+          },
+          {
+            "field": "hardware_requirement",
+            "line": 243,
+            "text": "Optimal performance requires a Windows Copilot+ PC with NPU hardware specifically designed for these workloads."
+          }
+        ],
+        "explicit_unknowns": [
+          "Lesson does not specify a required CPU ISA (arm64 vs x86_64) for the host processor.",
+          "Lesson does not specify a minimum Windows 11 build number.",
+          "Lesson does not specify a numeric NPU TOPS or minimum system RAM threshold."
+        ],
+        "configurations": [
+          {
+            "config_name": "config_1_canonical_strict",
+            "normalize_aliases": false,
+            "audit_explicit_unknowns": false,
+            "suite_size": 8,
+            "exact_contract_matches": 7,
+            "contract_correctness_rate": 0.875,
+            "format_alias_rejections": 1,
+            "total_checks_executed": 24,
+            "total_unknowns_surfaced": 0,
+            "case_outcomes_bytes": 1370,
+            "cases": [
+              {
+                "case_id": "m1_canonical_pass",
+                "compatible": true,
+                "mismatched_fields": [],
+                "missing_fields": [],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m2_alias_pass",
+                "compatible": false,
+                "mismatched_fields": [
+                  "os",
+                  "architecture",
+                  "backend"
+                ],
+                "missing_fields": [],
+                "reported_unknowns": [],
+                "matches_ground_truth": false
+              },
+              {
+                "case_id": "m3_pass_with_unspecified_unknowns",
+                "compatible": true,
+                "mismatched_fields": [],
+                "missing_fields": [],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m4_changed_arch_cpu_only",
+                "compatible": false,
+                "mismatched_fields": [
+                  "architecture"
+                ],
+                "missing_fields": [],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m5_changed_os_linux",
+                "compatible": false,
+                "mismatched_fields": [
+                  "os"
+                ],
+                "missing_fields": [],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m6_changed_backend_cuda",
+                "compatible": false,
+                "mismatched_fields": [
+                  "backend"
+                ],
+                "missing_fields": [],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m7_missing_backend",
+                "compatible": false,
+                "mismatched_fields": [],
+                "missing_fields": [
+                  "backend"
+                ],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m8_missing_architecture",
+                "compatible": false,
+                "mismatched_fields": [],
+                "missing_fields": [
+                  "architecture"
+                ],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              }
+            ]
+          },
+          {
+            "config_name": "config_2_normalized_core",
+            "normalize_aliases": true,
+            "audit_explicit_unknowns": false,
+            "suite_size": 8,
+            "exact_contract_matches": 8,
+            "contract_correctness_rate": 1.0,
+            "format_alias_rejections": 0,
+            "total_checks_executed": 24,
+            "total_unknowns_surfaced": 0,
+            "case_outcomes_bytes": 1337,
+            "cases": [
+              {
+                "case_id": "m1_canonical_pass",
+                "compatible": true,
+                "mismatched_fields": [],
+                "missing_fields": [],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m2_alias_pass",
+                "compatible": true,
+                "mismatched_fields": [],
+                "missing_fields": [],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m3_pass_with_unspecified_unknowns",
+                "compatible": true,
+                "mismatched_fields": [],
+                "missing_fields": [],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m4_changed_arch_cpu_only",
+                "compatible": false,
+                "mismatched_fields": [
+                  "architecture"
+                ],
+                "missing_fields": [],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m5_changed_os_linux",
+                "compatible": false,
+                "mismatched_fields": [
+                  "os"
+                ],
+                "missing_fields": [],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m6_changed_backend_cuda",
+                "compatible": false,
+                "mismatched_fields": [
+                  "backend"
+                ],
+                "missing_fields": [],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m7_missing_backend",
+                "compatible": false,
+                "mismatched_fields": [],
+                "missing_fields": [
+                  "backend"
+                ],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m8_missing_architecture",
+                "compatible": false,
+                "mismatched_fields": [],
+                "missing_fields": [
+                  "architecture"
+                ],
+                "reported_unknowns": [],
+                "matches_ground_truth": true
+              }
+            ]
+          },
+          {
+            "config_name": "config_3_normalized_with_unknown_audit",
+            "normalize_aliases": true,
+            "audit_explicit_unknowns": true,
+            "suite_size": 8,
+            "exact_contract_matches": 8,
+            "contract_correctness_rate": 1.0,
+            "format_alias_rejections": 0,
+            "total_checks_executed": 56,
+            "total_unknowns_surfaced": 32,
+            "case_outcomes_bytes": 1681,
+            "cases": [
+              {
+                "case_id": "m1_canonical_pass",
+                "compatible": true,
+                "mismatched_fields": [],
+                "missing_fields": [],
+                "reported_unknowns": [
+                  "cpu_isa",
+                  "os_build",
+                  "npu_tops",
+                  "ram_gb"
+                ],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m2_alias_pass",
+                "compatible": true,
+                "mismatched_fields": [],
+                "missing_fields": [],
+                "reported_unknowns": [
+                  "cpu_isa",
+                  "os_build",
+                  "npu_tops",
+                  "ram_gb"
+                ],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m3_pass_with_unspecified_unknowns",
+                "compatible": true,
+                "mismatched_fields": [],
+                "missing_fields": [],
+                "reported_unknowns": [
+                  "cpu_isa",
+                  "os_build",
+                  "npu_tops",
+                  "ram_gb"
+                ],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m4_changed_arch_cpu_only",
+                "compatible": false,
+                "mismatched_fields": [
+                  "architecture"
+                ],
+                "missing_fields": [],
+                "reported_unknowns": [
+                  "cpu_isa",
+                  "os_build",
+                  "npu_tops",
+                  "ram_gb"
+                ],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m5_changed_os_linux",
+                "compatible": false,
+                "mismatched_fields": [
+                  "os"
+                ],
+                "missing_fields": [],
+                "reported_unknowns": [
+                  "cpu_isa",
+                  "os_build",
+                  "npu_tops",
+                  "ram_gb"
+                ],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m6_changed_backend_cuda",
+                "compatible": false,
+                "mismatched_fields": [
+                  "backend"
+                ],
+                "missing_fields": [],
+                "reported_unknowns": [
+                  "cpu_isa",
+                  "os_build",
+                  "npu_tops",
+                  "ram_gb"
+                ],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m7_missing_backend",
+                "compatible": false,
+                "mismatched_fields": [],
+                "missing_fields": [
+                  "backend"
+                ],
+                "reported_unknowns": [
+                  "cpu_isa",
+                  "os_build",
+                  "npu_tops",
+                  "ram_gb"
+                ],
+                "matches_ground_truth": true
+              },
+              {
+                "case_id": "m8_missing_architecture",
+                "compatible": false,
+                "mismatched_fields": [],
+                "missing_fields": [
+                  "architecture"
+                ],
+                "reported_unknowns": [
+                  "cpu_isa",
+                  "os_build",
+                  "npu_tops",
+                  "ram_gb"
+                ],
+                "matches_ground_truth": true
+              }
+            ]
+          }
+        ],
+        "tradeoff_summary": "config_1_canonical_strict minimizes checks (24) and rejects formatting aliases (7/8 against alias-tolerant expectations); config_2_normalized_core reaches 8/8 core correctness with 24 checks but surfaces 0 explicit unknowns; config_3_normalized_with_unknown_audit maintains 8/8 core correctness and surfaces 32 explicit unknown disclosures at the cost of 56 field checks and larger payload size. No claim is made about real-world Phi-Silica model accuracy or hardware speed."
+      }
+    }
+  ]
+}
