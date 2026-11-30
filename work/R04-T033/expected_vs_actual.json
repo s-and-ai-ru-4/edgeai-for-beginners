@@ -1,0 +1,82 @@
+{
+  "normal": {
+    "expected": {
+      "eligible_model_ids": [
+        "fixture-a"
+      ],
+      "excluded_models": [
+        {
+          "id": "fixture-b",
+          "reasons": [
+            "requires 8 GB RAM; budget is 6 GB"
+          ]
+        }
+      ]
+    },
+    "actual": {
+      "eligible_model_ids": [
+        "fixture-a"
+      ],
+      "excluded_models": [
+        {
+          "id": "fixture-b",
+          "reasons": [
+            "requires 8 GB RAM; budget is 6 GB"
+          ]
+        }
+      ]
+    },
+    "assertions_passed": true
+  },
+  "boundary": {
+    "expected": {
+      "eligible_model_ids": [
+        "fixture-b"
+      ],
+      "excluded_models": [
+        {
+          "id": "fixture-a",
+          "reasons": [
+            "supports 2048 context tokens; 4096 requested"
+          ]
+        }
+      ]
+    },
+    "actual": {
+      "eligible_model_ids": [
+        "fixture-b"
+      ],
+      "excluded_models": [
+        {
+          "id": "fixture-a",
+          "reasons": [
+            "supports 2048 context tokens; 4096 requested"
+          ]
+        }
+      ]
+    },
+    "assertions_passed": true
+  },
+  "README_normal_output": {
+    "matches_actual_output": true
+  },
+  "failure": {
+    "expected": {
+      "exit_code": "nonzero",
+      "error": "RAM budget cannot be negative"
+    },
+    "actual": {
+      "exit_code": 2,
+      "error": "example.py: error: RAM budget cannot be negative"
+    },
+    "assertions_passed": true
+  },
+  "unit_tests": {
+    "expected_test_count": 6,
+    "actual_output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.044s\n\nOK"
+  },
+  "negative_control": {
+    "expected_exit_code": 1,
+    "actual_exit_code": 1
+  }
+}

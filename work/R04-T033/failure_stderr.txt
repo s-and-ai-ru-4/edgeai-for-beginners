@@ -1,0 +1,3 @@
+usage: example.py [-h] [--ram-budget-gb RAM_BUDGET_GB]
+                  [--requested-context-tokens REQUESTED_CONTEXT_TOKENS]
+example.py: error: RAM budget cannot be negative

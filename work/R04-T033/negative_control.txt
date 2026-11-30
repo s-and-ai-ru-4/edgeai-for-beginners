@@ -1,0 +1,21 @@
+F
+======================================================================
+FAIL: test_default_fixture_and_trace_invariant (test_example.EligibilityTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dakshdts/Documents/Learning/edgeai-for-beginners/Module02/applied-labs/r04-t033/test_example.py", line 18, in test_default_fixture_and_trace_invariant
+    self.assertEqual(["fixture-a"], result["eligible_model_ids"])
+AssertionError: Lists differ: ['fixture-a'] != ['fixture-a', 'fixture-b']
+
+Second list contains 1 additional elements.
+First extra element 1:
+'fixture-b'
+
+- ['fixture-a']
++ ['fixture-a', 'fixture-b']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+negative_control_exit_code=1

@@ -1,0 +1,44 @@
+{
+  "normal": {
+    "command": "python3 Module02/applied-labs/r04-t033/example.py --ram-budget-gb 6 --requested-context-tokens 1024",
+    "ram_budget_gb": 6,
+    "requested_context_tokens": 1024,
+    "expected_eligible_model_ids": [
+      "fixture-a"
+    ],
+    "expected_excluded_models": [
+      {
+        "id": "fixture-b",
+        "reasons": [
+          "requires 8 GB RAM; budget is 6 GB"
+        ]
+      }
+    ]
+  },
+  "boundary": {
+    "command": "python3 Module02/applied-labs/r04-t033/example.py --ram-budget-gb 8 --requested-context-tokens 4096",
+    "ram_budget_gb": 8,
+    "requested_context_tokens": 4096,
+    "expected_eligible_model_ids": [
+      "fixture-b"
+    ],
+    "expected_excluded_models": [
+      {
+        "id": "fixture-a",
+        "reasons": [
+          "supports 2048 context tokens; 4096 requested"
+        ]
+      }
+    ]
+  },
+  "failure": {
+    "command": "python3 Module02/applied-labs/r04-t033/example.py --ram-budget-gb -1 --requested-context-tokens 1024",
+    "expected_exit_code": "nonzero",
+    "expected_error": "RAM budget cannot be negative"
+  },
+  "unit_tests": {
+    "command": "python3 -m unittest discover -s Module02/applied-labs/r04-t033 -p \"test_*.py\"",
+    "expected_test_count": 6,
+    "expected_exit_code": 0
+  }
+}

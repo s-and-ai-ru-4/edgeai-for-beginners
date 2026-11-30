@@ -1,0 +1,67 @@
+{
+  "mode": "synthetic local simulation; no model inference",
+  "steps": [
+    {
+      "step": "manifest_loaded",
+      "model_ids": [
+        "fixture-a",
+        "fixture-b"
+      ]
+    },
+    {
+      "step": "requirements_set",
+      "ram_budget_gb": 8,
+      "requested_context_tokens": 4096
+    },
+    {
+      "step": "eligibility_evaluated",
+      "evaluations": [
+        {
+          "id": "fixture-a",
+          "ram_required_gb": 4,
+          "context_capacity_tokens": 2048,
+          "ram_fits": true,
+          "context_fits": false,
+          "eligible": false,
+          "exclusion_reasons": [
+            "supports 2048 context tokens; 4096 requested"
+          ]
+        },
+        {
+          "id": "fixture-b",
+          "ram_required_gb": 8,
+          "context_capacity_tokens": 4096,
+          "ram_fits": true,
+          "context_fits": true,
+          "eligible": true,
+          "exclusion_reasons": []
+        }
+      ]
+    },
+    {
+      "step": "result_assembled",
+      "eligible_model_ids": [
+        "fixture-b"
+      ],
+      "excluded_models": [
+        {
+          "id": "fixture-a",
+          "reasons": [
+            "supports 2048 context tokens; 4096 requested"
+          ]
+        }
+      ]
+    }
+  ],
+  "eligible_model_ids": [
+    "fixture-b"
+  ],
+  "excluded_models": [
+    {
+      "id": "fixture-a",
+      "reasons": [
+        "supports 2048 context tokens; 4096 requested"
+      ]
+    }
+  ]
+}
