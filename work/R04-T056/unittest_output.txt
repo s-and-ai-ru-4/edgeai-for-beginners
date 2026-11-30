@@ -1,0 +1,11 @@
+test_absent_config_field_gives_actionable_failure (test_example.PreflightTests) ... ok
+test_cli_execution_pass_and_failure_exit_codes (test_example.PreflightTests) ... ok
+test_complete_fixture_passes (test_example.PreflightTests) ... ok
+test_failure_and_recovery_flow (test_example.PreflightTests) ... ok
+test_missing_executable_gives_actionable_failure (test_example.PreflightTests) ... ok
+test_secrets_never_printed_or_leaked (test_example.PreflightTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.048s
+
+OK

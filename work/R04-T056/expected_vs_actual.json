@@ -1,0 +1,113 @@
+[
+  {
+    "scenario": "check_pass",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": {
+      "status": "pass",
+      "message": "All required executables and configuration fields are verified.",
+      "verified_executables": [
+        "python3"
+      ],
+      "verified_fields": [
+        "model_path",
+        "runtime_port"
+      ],
+      "config": {
+        "model_path": "./models/phi4-mini.gguf",
+        "runtime_port": 8080,
+        "api_key": "***REDACTED***"
+      }
+    },
+    "matched": true
+  },
+  {
+    "scenario": "check_missing_exec",
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "stdout": {
+      "status": "failure",
+      "failure_type": "missing_executable",
+      "message": "Required executable(s) missing from PATH: ['missing_runtime_binary']. Action: install required software or update PATH.",
+      "missing_executables": [
+        "missing_runtime_binary"
+      ],
+      "checked_executables": [
+        "missing_runtime_binary"
+      ],
+      "config": {
+        "model_path": "./models/phi4-mini.gguf",
+        "runtime_port": 8080
+      }
+    },
+    "matched": true
+  },
+  {
+    "scenario": "check_missing_field",
+    "exit_code": 2,
+    "expected_exit_code": 2,
+    "stdout": {
+      "status": "failure",
+      "failure_type": "missing_config_field",
+      "message": "Required configuration field(s) missing or empty: ['model_path']. Action: supply missing keys in configuration.",
+      "missing_fields": [
+        "model_path"
+      ],
+      "checked_fields": [
+        "model_path",
+        "runtime_port"
+      ],
+      "config": {
+        "runtime_port": 8080
+      }
+    },
+    "matched": true
+  },
+  {
+    "scenario": "check_demo_recovery",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "stdout": {
+      "scenario": "failure_and_recovery_demonstration",
+      "initial_attempt": {
+        "result": {
+          "status": "failure",
+          "failure_type": "missing_config_field",
+          "message": "Required configuration field(s) missing or empty: ['model_path']. Action: supply missing keys in configuration.",
+          "missing_fields": [
+            "model_path"
+          ],
+          "checked_fields": [
+            "model_path",
+            "runtime_port"
+          ],
+          "config": {
+            "runtime_port": 8080,
+            "auth_token": "***REDACTED***"
+          }
+        },
+        "diagnosed_error": "Required configuration field(s) missing or empty: ['model_path']. Action: supply missing keys in configuration."
+      },
+      "recovery_attempt": {
+        "result": {
+          "status": "pass",
+          "message": "All required executables and configuration fields are verified.",
+          "verified_executables": [
+            "python3"
+          ],
+          "verified_fields": [
+            "model_path",
+            "runtime_port"
+          ],
+          "config": {
+            "model_path": "./models/phi4-mini.gguf",
+            "runtime_port": 8080,
+            "auth_token": "***REDACTED***"
+          }
+        },
+        "recovered": true
+      }
+    },
+    "matched": true
+  }
+]

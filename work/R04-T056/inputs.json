@@ -1,0 +1,52 @@
+[
+  {
+    "scenario": "check_pass",
+    "command": [
+      "python3",
+      "Module03/applied-labs/r04-t056/example.py",
+      "--config",
+      "{\"model_path\": \"./models/phi4-mini.gguf\", \"runtime_port\": 8080, \"api_key\": \"secret_demo\"}",
+      "--required-execs",
+      "python3",
+      "--required-fields",
+      "model_path",
+      "runtime_port"
+    ]
+  },
+  {
+    "scenario": "check_missing_exec",
+    "command": [
+      "python3",
+      "Module03/applied-labs/r04-t056/example.py",
+      "--config",
+      "{\"model_path\": \"./models/phi4-mini.gguf\", \"runtime_port\": 8080}",
+      "--required-execs",
+      "missing_runtime_binary",
+      "--required-fields",
+      "model_path",
+      "runtime_port"
+    ]
+  },
+  {
+    "scenario": "check_missing_field",
+    "command": [
+      "python3",
+      "Module03/applied-labs/r04-t056/example.py",
+      "--config",
+      "{\"runtime_port\": 8080}",
+      "--required-execs",
+      "python3",
+      "--required-fields",
+      "model_path",
+      "runtime_port"
+    ]
+  },
+  {
+    "scenario": "check_demo_recovery",
+    "command": [
+      "python3",
+      "Module03/applied-labs/r04-t056/example.py",
+      "--demo-recovery"
+    ]
+  }
+]

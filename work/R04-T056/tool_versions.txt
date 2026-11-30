@@ -1,0 +1,3 @@
+Python 3.9.6
+git version 2.54.0 (Apple Git-157)
+Darwin MCBKPROBN.local 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:58 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6050 arm64

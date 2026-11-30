@@ -1,0 +1,118 @@
+$ python3 Module03/applied-labs/r04-t056/example.py --config {"model_path": "./models/phi4-mini.gguf", "runtime_port": 8080, "api_key": "secret_demo"} --required-execs python3 --required-fields model_path runtime_port
+Exit: 0
+STDOUT:
+{
+  "status": "pass",
+  "message": "All required executables and configuration fields are verified.",
+  "verified_executables": [
+    "python3"
+  ],
+  "verified_fields": [
+    "model_path",
+    "runtime_port"
+  ],
+  "config": {
+    "model_path": "./models/phi4-mini.gguf",
+    "runtime_port": 8080,
+    "api_key": "***REDACTED***"
+  }
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module03/applied-labs/r04-t056/example.py --config {"model_path": "./models/phi4-mini.gguf", "runtime_port": 8080} --required-execs missing_runtime_binary --required-fields model_path runtime_port
+Exit: 2
+STDOUT:
+{
+  "status": "failure",
+  "failure_type": "missing_executable",
+  "message": "Required executable(s) missing from PATH: ['missing_runtime_binary']. Action: install required software or update PATH.",
+  "missing_executables": [
+    "missing_runtime_binary"
+  ],
+  "checked_executables": [
+    "missing_runtime_binary"
+  ],
+  "config": {
+    "model_path": "./models/phi4-mini.gguf",
+    "runtime_port": 8080
+  }
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module03/applied-labs/r04-t056/example.py --config {"runtime_port": 8080} --required-execs python3 --required-fields model_path runtime_port
+Exit: 2
+STDOUT:
+{
+  "status": "failure",
+  "failure_type": "missing_config_field",
+  "message": "Required configuration field(s) missing or empty: ['model_path']. Action: supply missing keys in configuration.",
+  "missing_fields": [
+    "model_path"
+  ],
+  "checked_fields": [
+    "model_path",
+    "runtime_port"
+  ],
+  "config": {
+    "runtime_port": 8080
+  }
+}
+
+STDERR:
+
+------------------------------------------------------------
+
+$ python3 Module03/applied-labs/r04-t056/example.py --demo-recovery
+Exit: 0
+STDOUT:
+{
+  "scenario": "failure_and_recovery_demonstration",
+  "initial_attempt": {
+    "result": {
+      "status": "failure",
+      "failure_type": "missing_config_field",
+      "message": "Required configuration field(s) missing or empty: ['model_path']. Action: supply missing keys in configuration.",
+      "missing_fields": [
+        "model_path"
+      ],
+      "checked_fields": [
+        "model_path",
+        "runtime_port"
+      ],
+      "config": {
+        "runtime_port": 8080,
+        "auth_token": "***REDACTED***"
+      }
+    },
+    "diagnosed_error": "Required configuration field(s) missing or empty: ['model_path']. Action: supply missing keys in configuration."
+  },
+  "recovery_attempt": {
+    "result": {
+      "status": "pass",
+      "message": "All required executables and configuration fields are verified.",
+      "verified_executables": [
+        "python3"
+      ],
+      "verified_fields": [
+        "model_path",
+        "runtime_port"
+      ],
+      "config": {
+        "model_path": "./models/phi4-mini.gguf",
+        "runtime_port": 8080,
+        "auth_token": "***REDACTED***"
+      }
+    },
+    "recovered": true
+  }
+}
+
+STDERR:
+
+------------------------------------------------------------
