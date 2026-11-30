@@ -1,0 +1,35 @@
+=== TASK R04-T026 AUTOMATED CHECK SUMMARY ===
+Python: 3.14.10 (v3.14.10:b703b2c5e70, Oct 25 2026, 14:17:53) [Clang 21.0.0 (clang-2100.1.1.101)]
+Git: git version 2.56.0
+Platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+Manifest: ['encoder:100', 'head:20']
+Canonical Freeze: ['encoder']
+Total Parameters: 120 (Expected: 120)
+Trainable Parameters: 20 (Expected: 20)
+Frozen Parameters: 100 (Expected: 100)
+Refactoring Equivalence: True
+
+Typo Prefixes: ['encoder', 'decoder']
+Reported Unmatched Prefixes: ['decoder']
+
+Unit Test Run:
+test_before_after_refactoring_equivalence (test_example.TestParameterAccounting.test_before_after_refactoring_equivalence)
+Focus requirement: ... ok
+test_boundary_all_frozen_and_all_trainable (test_example.TestParameterAccounting.test_boundary_all_frozen_and_all_trainable)
+Boundary test: All parameters frozen vs All parameters trainable. ... ok
+test_canonical_contract_encoder_frozen (test_example.TestParameterAccounting.test_canonical_contract_encoder_frozen)
+Contract requirement: ... ok
+test_deliberate_wrong_result_fails (test_example.TestParameterAccounting.test_deliberate_wrong_result_fails)
+Verification requirement: ... ok
+test_extracted_prefix_freeze_matcher_unit (test_example.TestParameterAccounting.test_extracted_prefix_freeze_matcher_unit)
+Unit test for the extracted responsibility component (PrefixFreezeMatcher). ... ok
+test_unmatched_freeze_prefix_reported (test_example.TestParameterAccounting.test_unmatched_freeze_prefix_reported)
+Contract requirement: ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+
+STATUS: PASS
